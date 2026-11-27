@@ -1,0 +1,84 @@
+<?php
+// Green Haven Outdoor Care - website quote form handler.
+// Emails each lead to Connor and keeps a backup copy outside public_html so no lead is ever lost.
+
+header('X-Robots-Tag: noindex');
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: /#quote', true, 303);
+    exit;
+}
+
+$TO       = 'connor@greenhavenoutdoor.com';
+$FROM     = 'email@greenhavenoutdoor.com';
+$BACKUP   = dirname($_SERVER['DOCUMENT_ROOT']) . '/leads/quote-requests.csv';
+
+function field($key, $max = 300) {
+    $v = isset($_POST[$key]) ? trim((string)$_POST[$key]) : '';
+    $v = str_replace(["\r", "\0"], '', $v);
+    return mb_substr($v, 0, $max);
+}
+function oneline($v) { return preg_replace('/\s+/', ' ', $v); }
+
+$wantsJson = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'text/html') === false;
+function finish($ok, $wantsJson, $msg = '') {
+    if ($wantsJson) {
+        http_response_code($ok ? 200 : 400);
+        header('Content-Type: application/json');
+        echo json_encode(['ok' => $ok, 'message' => $msg]);
+    } else {
+        header('Location: ' . ($ok ? '/thank-you/' : '/#quote'), true, 303);
+    }
+    exit;
+}
+
+// Spam trap: real people never fill the hidden "website" field.
+if (field('website') !== '') finish(true, $wantsJson);
+
+$lead = [
+    'received' => date('Y-m-d H:i:s'),
+    'name'     => oneline(field('name', 120)),
+    'phone'    => oneline(field('phone', 40)),
+    'email'    => oneline(field('email', 160)),
+    'address'  => oneline(field('address', 200)),
+    'service'  => oneline(field('service', 80)),
+    'source'   => oneline(field('source', 80)),
+    'message'  => field('message', 3000),
+    'page'     => oneline(field('page', 200)),
+];
+
+if ($lead['name'] === '' || $lead['phone'] === '' || $lead['address'] === '' || $lead['service'] === ''
+    || !filter_var($lead['email'], FILTER_VALIDATE_EMAIL)) {
+    finish(false, $wantsJson, 'Please fill in your name, phone, a valid email, address and service.');
+}
+
+// Backup copy first, so the lead is saved even if email fails.
+$dir = dirname($BACKUP);
+if (!is_dir($dir)) @mkdir($dir, 0750, true);
+if ($fh = @fopen($BACKUP, 'a')) {
+    if (flock($fh, LOCK_EX)) {
+        if (filesize($BACKUP) === 0) fputcsv($fh, array_keys($lead));
+        fputcsv($fh, array_values($lead));
+        flock($fh, LOCK_UN);
+    }
+    fclose($fh);
+}
+
+$subject = 'New quote request: ' . $lead['service'] . ' - ' . $lead['name'];
+$body  = "New quote request from greenhavenoutdoor.com\n\n";
+$body .= "Name:     {$lead['name']}\n";
+$body .= "Phone:    {$lead['phone']}\n";
+$body .= "Email:    {$lead['email']}\n";
+$body .= "Address:  {$lead['address']}\n";
+$body .= "Service:  {$lead['service']}\n";
+$body .= "Lead source: " . ($lead['source'] !== '' ? $lead['source'] : 'Not given') . "\n";
+$body .= "Received: {$lead['received']}\n\n";
+$body .= "Project details:\n" . ($lead['message'] !== '' ? $lead['message'] : '(none)') . "\n";
+
+$headers  = "From: Green Haven Website <{$FROM}>\r\n";
+$headers .= "Reply-To: " . str_replace(["\n", "\r"], '', $lead['email']) . "\r\n";
+$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+
+@mail($TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . $FROM);
+
+finish(true, $wantsJson);

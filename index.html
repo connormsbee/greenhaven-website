@@ -410,7 +410,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     if(bad.length){bad[0].focus();return}
     const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
     let ok=false;
-    try{const r=await fetch(f.action,{method:'POST',body:new FormData(f)});ok=r.ok}catch(err){}
+    try{const fd=new FormData(f);fd.append('page',location.pathname);const r=await fetch(f.action,{method:'POST',body:fd,headers:{Accept:'application/json'}});ok=r.ok}catch(err){}
     const d=document.createElement('div');d.className='done';
     d.innerHTML=ok?'<h3>Thank you!</h3><p>Your request is in. We will reach out within one business day to set up your free estimate.</p>'
       :'<h3>Almost there</h3><p>This preview is not connected to email yet. On the live site this sends straight to Green Haven. For now, call or text (484) 588-1664.</p>';
