@@ -20,6 +20,9 @@ header = (SRC / "header.html").read_text()
 footer = (SRC / "footer.html").read_text()
 quote = (SRC / "quote.html").read_text()
 business = json.loads((SRC / "business.json").read_text())
+import hashlib
+ASSETS = {a: hashlib.md5((ROOT / a).read_bytes()).hexdigest()[:8]
+          for a in ("css/site.css", "js/chat.js", "js/service-map.js") if (ROOT / a).exists()}
 REV = json.loads((SRC / "reviews.json").read_text())
 business["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": str(REV["rating"]), "reviewCount": REV["total"], "bestRating": "5"}
 business["sameAs"] = ["https://www.facebook.com/greenhavenoc", "https://www.instagram.com/greenhavenoc/", REV["google_url"]]
@@ -183,6 +186,8 @@ def build(page):
 """
     dest = ROOT / fm["path"].strip("/") / "index.html" if fm["path"] != "/" else ROOT / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
+    for a in ASSETS:
+        out = out.replace(f'"/{a}"', f'"/{a}?v={ASSETS[a]}"')
     dest.write_text(out)
     return fm["path"]
 
