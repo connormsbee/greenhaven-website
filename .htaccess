@@ -1,3 +1,12 @@
 # Block direct access to build sources and tools
 RedirectMatch 404 ^/(src|_tools)(/|$)
 RedirectMatch 404 /\.git
+
+# Permanent (301) redirects from the old WordPress site so Google passes its ranking to the new pages
+Redirect 301 /landscape/ /landscape-design-installation/
+Redirect 301 /home-page/ /
+Redirect 301 /privacy-policy-2/ /privacy-policy/
+Redirect 301 /thank-you-form-submission/ /thank-you/
+# Old WordPress system addresses
+RedirectMatch 301 ^/index\.php/(.*)$ /$1
+RedirectMatch 301 ^/(feed|comments/feed)/?$ /
