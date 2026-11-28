@@ -12,7 +12,7 @@
   root.className = 'ghc';
   root.innerHTML = `
     <button class="ghc-open" type="button" aria-expanded="false" aria-controls="ghc-panel">
-      <img src="/img/favicon.png" alt="" width="26" height="26"><span>Questions? Chat with us</span>
+      <img src="/img/favicon.png" alt="" width="26" height="26"><span class="ghc-full">Questions? Chat with us</span><span class="ghc-short">Chat with us</span>
     </button>
     <section class="ghc-panel" id="ghc-panel" role="dialog" aria-label="Green Haven chat assistant" hidden>
       <header><img src="/img/favicon.png" alt="" width="34" height="34"><div><b>Green Haven Assistant</b><small>Answers in seconds · Mon–Sat team follow-up</small></div>
