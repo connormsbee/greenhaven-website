@@ -115,10 +115,12 @@ SERVICES = [
         "eyebrow": "Landscaping", "hero": "mulch-bed-front-entry",
         "intro": "Nothing refreshes a property faster than clean edges and fresh mulch. We weed and edge every bed, then install mulch or decorative stone at the right depth so beds look sharp, hold moisture and keep weeds down.",
         "list_title": "Mulch and stone services",
-        "items": ["Spring and fall mulch installation", "Hand-cut bed edging", "Bed weeding and cleanup before mulching", "Decorative stone and river rock", "Commercial mulch installs"],
+        "items": ["Dyed black, dyed brown and natural brown mulch", "Playground woodchips", "Spring and fall mulch installation", "Hand-cut bed edging", "Bed weeding and cleanup before mulching", "Decorative stone and river rock", "Commercial mulch installs"],
         "gallery": [("mulch-bed-front-entry", "Fresh mulch and plantings at a front entry"), ("shrub-bed-fresh-mulch", "Shrub bed with fresh dark mulch"), ("front-porch-bed-edging-mulch", "Edged bed with fresh mulch along a front porch"), ("mulch-bed-edging", "Fresh mulch with crisp bed edges"), ("landscape-planting-shed-garden", "Mulched garden bed around a shed"), ("curved-planting-bed-river-rock", "Planting bed with river rock border")],
         "related": [("Lawn & Landscape Maintenance", "/lawn-care/"), ("Landscape Design", "/landscape-design-installation/"), ("Paver Patios", "/paver-patios/")],
         "faqs": [
+            ["What types of mulch do you install?", "We install dyed black, dyed brown and natural brown mulch, plus playground woodchips for play areas. We help you pick the color that fits your home and beds."],
+            ["What are the benefits of mulching?", "Mulch holds moisture in the soil so plants need less watering, keeps weeds down, protects roots from summer heat and winter cold, and breaks down over time to feed the soil. It also stops soil from washing out of beds in heavy rain and gives the whole property a clean, finished look."],
             ["When should mulch be installed?", "Spring is the most popular time, after cleanups and before plants fill in. A fall refresh keeps beds looking clean through winter."],
             ["Do you edge beds before mulching?", "Yes. Every bed is weeded and given a clean hand-cut edge before new mulch goes down."],
             ["Do you install stone instead of mulch?", "Yes. Decorative stone and river rock are great for borders, drainage areas and low-maintenance beds."],
