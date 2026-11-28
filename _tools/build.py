@@ -25,7 +25,7 @@ ASSETS = {a: hashlib.md5((ROOT / a).read_bytes()).hexdigest()[:8]
           for a in ("css/site.css", "js/chat.js", "js/service-map.js") if (ROOT / a).exists()}
 REV = json.loads((SRC / "reviews.json").read_text())
 business["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": str(REV["rating"]), "reviewCount": REV["total"], "bestRating": "5"}
-business["sameAs"] = ["https://www.facebook.com/greenhavenoc", "https://www.instagram.com/greenhavenoc/", REV["google_url"], "https://perkiomenvalleychamber.org/member-directory/green-haven-outdoor-care-llc/"]
+business["sameAs"] = ["https://www.facebook.com/greenhavenoc", "https://www.instagram.com/greenhavenoutdoor/", REV["google_url"], "https://perkiomenvalleychamber.org/member-directory/green-haven-outdoor-care-llc/"]
 
 
 def review_cards(n, tag=None):

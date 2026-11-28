@@ -264,3 +264,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 .ghc-short{display:none}
 @media(max-width:760px){.ghc-short{display:inline}}
+
+.social{display:grid;grid-template-columns:1fr minmax(0,500px);gap:40px;align-items:center}
+.fb-feed{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);max-width:500px;width:100%;justify-self:end}
+.fb-feed iframe{display:block;width:100%}
+@media(max-width:860px){.social{grid-template-columns:1fr}.fb-feed{justify-self:center}}
