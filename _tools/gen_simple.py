@@ -226,7 +226,7 @@ def town_page(slug, name):
     <a class="card" href="/landscape-design-installation/"><img src="/img/landscape-plantings-backyard.webp" alt="Landscape design" loading="lazy"><div><h3>Landscape Design</h3><p>Renovations, plantings and new beds.</p></div></a>
     <a class="card" href="/lawn-care/"><img src="/img/lawn-mowing-stripes.webp" alt="Lawn maintenance" loading="lazy"><div><h3>Lawn &amp; Landscape Maintenance</h3><p>Weekly mowing, bed care and cleanups.</p></div></a>
     <a class="card" href="/drainage-solutions/"><img src="/img/french-drain-installation.webp" alt="Drainage" loading="lazy"><div><h3>Drainage Solutions</h3><p>French drains and regrading.</p></div></a>
-    <a class="card" href="/snow-removal/"><img src="/img/snow-removal-parking-lot.webp" alt="Snow removal" loading="lazy"><div><h3>Snow Removal</h3><p>Plowing, walks and ice management.</p></div></a>
+    <a class="card" href="/snow-removal/"><img src="/img/commercial-parking-lot-plowed-salted.webp" alt="Large commercial parking lot plowed and salted by Green Haven" loading="lazy"><div><h3>Snow Removal</h3><p>Plowing, walks and ice management.</p></div></a>
   </div>
   <p class="lead" style="margin-top:36px">We also serve {others}.</p>
 </div></section>
