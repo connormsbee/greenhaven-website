@@ -32,6 +32,7 @@ SERVICES = [
         "gallery": [("striped-lawn-large-property", "Striped lawn on a large property maintained by Green Haven"), ("shrub-bed-fresh-mulch", "Pruned shrubs and fresh mulch at a brick home"), ("lawn-care-stripes", "Freshly striped lawn after mowing"), ("commercial-landscape-maintenance", "Commercial landscape maintenance in Montgomery County"), ("mulch-bed-edging", "Clean bed edges and fresh mulch")],
         "related": [("Mulch & Stone", "/mulch-installation/"), ("Landscape Design", "/landscape-design-installation/"), ("Snow Removal", "/snow-removal/")],
         "faqs": [
+            ["Can I get a lawn maintenance or leaf removal quote over the phone?", "Yes. Lawn maintenance and leaf removal can usually be quoted over the phone. Call (484) 588-1664 or fill out the quote form. Landscaping and hardscaping projects need a free on-site visit so we can measure and give you an exact written quote."],
             ["What is included in weekly lawn maintenance?", "Each visit includes mowing, string trimming, edging along walks and drives, and blowing clippings off hard surfaces. Bed care, pruning and cleanups can be added to your plan."],
             ["Do you offer fertilization and weed control?", "Yes. Fertilization and weed control are handled through a licensed local partner we trust, so you keep one point of contact for your whole property."],
             ["Do you maintain commercial properties?", "Yes. We maintain commercial and municipal properties in Montgomery County, including Schwenksville Borough grounds."],
