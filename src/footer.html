@@ -22,6 +22,8 @@
     e.preventDefault();
     const bad=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim());
     f.querySelectorAll('[required]').forEach(i=>i.style.borderColor=bad.includes(i)?'#c0392b':'');
+    const em=f.querySelector('[name=email]');const emBad=em.value.trim()!==''&&!em.checkValidity();em.style.borderColor=emBad?'#c0392b':'';if(emBad)bad.push(em);
+    f.querySelectorAll('[data-required-group]').forEach(g=>{const none=!g.querySelector('input:checked');g.classList.toggle('bad',none);if(none)bad.push(g.querySelector('input'))});
     if(bad.length){bad[0].focus();return}
     const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
     let ok=false;

@@ -19,6 +19,16 @@ function field($key, $max = 300) {
     return mb_substr($v, 0, $max);
 }
 function oneline($v) { return preg_replace('/\s+/', ' ', $v); }
+function services() {
+    $raw = $_POST['service'] ?? [];
+    if (!is_array($raw)) $raw = [$raw];
+    $out = [];
+    foreach ($raw as $v) {
+        $v = trim(str_replace(["\r", "\0", "\n"], ' ', (string)$v));
+        if ($v !== '') $out[] = mb_substr($v, 0, 80);
+    }
+    return implode(', ', array_slice(array_unique($out), 0, 12));
+}
 
 $wantsJson = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'text/html') === false;
 function finish($ok, $wantsJson, $msg = '') {
@@ -41,15 +51,17 @@ $lead = [
     'phone'    => oneline(field('phone', 40)),
     'email'    => oneline(field('email', 160)),
     'address'  => oneline(field('address', 200)),
-    'service'  => oneline(field('service', 80)),
+    'service'  => oneline(services()),
     'source'   => oneline(field('source', 80)),
     'message'  => field('message', 3000),
     'page'     => oneline(field('page', 200)),
+    'timeline' => oneline(field('timeline', 80)),
 ];
 
 if ($lead['name'] === '' || $lead['phone'] === '' || $lead['address'] === '' || $lead['service'] === ''
-    || !filter_var($lead['email'], FILTER_VALIDATE_EMAIL)) {
-    finish(false, $wantsJson, 'Please fill in your name, phone, a valid email, address and service.');
+    || $lead['source'] === ''
+    || ($lead['email'] !== '' && !filter_var($lead['email'], FILTER_VALIDATE_EMAIL))) {
+    finish(false, $wantsJson, 'Please fill in your name, phone, address, service and how you heard about us.');
 }
 
 // Backup copy first, so the lead is saved even if email fails.
@@ -64,24 +76,25 @@ if ($fh = @fopen($BACKUP, 'a')) {
     fclose($fh);
 }
 
-$subject = 'New quote request: ' . $lead['service'] . ' - ' . $lead['name'];
+$subject = 'New quote request: ' . mb_substr($lead['service'], 0, 90) . ' - ' . $lead['name'];
 $body  = "New quote request from greenhavenoutdoor.com\n\n";
 $body .= "Name:     {$lead['name']}\n";
 $body .= "Phone:    {$lead['phone']}\n";
-$body .= "Email:    {$lead['email']}\n";
+$body .= "Email:    " . ($lead['email'] !== '' ? $lead['email'] : '(not given)') . "\n";
 $body .= "Address:  {$lead['address']}\n";
 $body .= "Service:  {$lead['service']}\n";
+$body .= "Start:    " . ($lead['timeline'] !== '' ? $lead['timeline'] : '(not given)') . "\n";
 $body .= "Lead source: " . ($lead['source'] !== '' ? $lead['source'] : 'Not given') . "\n";
 $body .= "Received: {$lead['received']}\n\n";
 $body .= "Project details:\n" . ($lead['message'] !== '' ? $lead['message'] : '(none)') . "\n";
 
 $subject  = preg_replace('/[^\x20-\x7E]/', '', $subject);
 $headers  = "From: Green Haven Website <{$FROM}>\r\n";
-$headers .= "Reply-To: " . str_replace(["\n", "\r"], '', $lead['email']) . "\r\n";
+if ($lead['email'] !== '') $headers .= "Reply-To: " . str_replace(["\n", "\r"], '', $lead['email']) . "\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8";
 
 $sent = @mail($TO, $subject, $body, $headers, '-f' . $FROM);
-if (!$sent) error_log('Green Haven quote email failed for ' . $lead['email']);
+if (!$sent) error_log('Green Haven quote email failed for ' . $lead['name'] . ' ' . $lead['phone']);
 
 finish(true, $wantsJson);

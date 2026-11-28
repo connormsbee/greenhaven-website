@@ -124,6 +124,13 @@ label{font-weight:700;font-size:14px;display:grid;gap:6px}
 input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #cfd8cc;border-radius:10px;background:#fbfcfa;color:var(--ink);width:100%}
 textarea{min-height:110px;resize:vertical}
 .hp{position:absolute;left:-9999px}
+.opt{font-weight:500;color:var(--mute)}
+.checks{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.checks legend{font-weight:700;font-size:14px;padding:0;margin-bottom:8px}
+.check{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;cursor:pointer;grid-column:auto}
+.check input{width:20px;height:20px;padding:0;margin:0;flex:none;accent-color:var(--g)}
+.checks.bad legend{color:#c0392b}
+@media(max-width:520px){.checks{grid-template-columns:1fr}}
 .form-note{font-size:13px;color:var(--mute);margin:0}
 .done{grid-column:1/-1;padding:30px 4px;text-align:center}
 .done h3{color:var(--g);margin-bottom:10px}
