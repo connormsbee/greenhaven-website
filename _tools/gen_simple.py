@@ -101,6 +101,7 @@ SERVICES = [
         "gallery": [("front-entry-landscape-bluestone-walkway", "Bluestone front walkway with new plantings"), ("stone-step-stepping-stones", "Natural stone step and stepping stones at a side door"), ("flagstone-path-landscape-lighting", "Flagstone path with landscape lighting"), ("paver-landing-pad", "Paver landing pad at the end of a walkway"), ("herringbone-paver-walkway", "Herringbone paver walkway installation"), ("paver-walkway-install", "New paver walkway with border"), ("paver-walkway-front-entry-beds", "Front entry walkway with planting beds")],
         "related": [("Paver Patios", "/paver-patios/"), ("Retaining Walls", "/retaining-walls/"), ("Landscape Design", "/landscape-design-installation/")],
         "faqs": [
+            ["Do you offer a warranty on hardscaping?", "Yes. Our hardscape work, including patios, retaining walls, walkways and steps, comes with a 2-year warranty."],
             ["Can you replace my cracked concrete walkway with pavers?", "Yes. We remove the old concrete, build a proper base and install a new paver walkway in the style you choose."],
             ["Do you build steps into slopes?", "Yes. We build paver, block and stone steps for front entries, slopes and changes in level between patios and lawn."],
             ["How do I get a quote?", "Fill out the quote form or call (484) 588-1664. We visit your property for free and send a written quote."],
@@ -158,7 +159,7 @@ def service_page(s):
   </div>
   <aside class="aside">
     <h3>Get Your Free Quote</h3>
-    <ul><li>Free on-site estimate</li><li>Written, detailed pricing</li><li>Fully insured</li><li>Family-owned in Trappe, PA</li></ul>
+    <ul><li>Free on-site estimate</li><li>Written, detailed pricing</li>{'<li>2-year warranty on hardscapes</li>' if s['rtag'] == 'hardscape' else ''}<li>Fully insured</li><li>Family-owned in Trappe, PA</li></ul>
     <a class="btn btn-quote" href="#quote">Get a Free Quote</a>
     <small>or call / text <a href="tel:+14845881664">(484) 588-1664</a></small>
   </aside>
