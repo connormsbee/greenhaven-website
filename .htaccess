@@ -1,3 +1,8 @@
+# One official address: send www to the main domain (permanent)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.greenhavenoutdoor\.com$ [NC]
+RewriteRule ^(.*)$ https://greenhavenoutdoor.com/$1 [R=301,L]
+
 # Block direct access to build sources and tools
 RedirectMatch 404 ^/(src|_tools)(/|$)
 RedirectMatch 404 /\.git
