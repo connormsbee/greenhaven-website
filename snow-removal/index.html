@@ -520,7 +520,7 @@
     try{const fd=new FormData(f);fd.append('page',location.pathname);const r=await fetch(f.action,{method:'POST',body:fd,headers:{Accept:'application/json'}});ok=r.ok}catch(err){}
     const d=document.createElement('div');d.className='done';
     d.innerHTML=ok?'<h3>Thank you!</h3><p>Your request is in. We will reach out the same day, often within hours, to set up your free estimate.</p>'
-      :'<h3>Almost there</h3><p>This preview is not connected to email yet. On the live site this sends straight to Green Haven. For now, call or text (484) 588-1664.</p>';
+      :'<h3>Sorry, that did not go through</h3><p>Please call or text <a href="tel:+14845881664">(484) 588-1664</a> or email <a href="mailto:connor@greenhavenoutdoor.com">connor@greenhavenoutdoor.com</a> and we will get right back to you.</p>';
     f.replaceChildren(d);
   });
 }
