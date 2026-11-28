@@ -43,11 +43,11 @@ SERVICES = [
         "h1": "Snow Removal &amp; Plowing in Collegeville, PA",
         "title": "Snow Removal & Plowing in Collegeville, PA | Green Haven Outdoor Care",
         "desc": "Commercial and residential snow plowing, sidewalk clearing and ice management in Collegeville, Trappe and Montgomery County, PA. Reliable, insured, local.",
-        "eyebrow": "Winter services", "hero": "snow-removal-parking-lot",
+        "eyebrow": "Winter services", "hero": "snow-plowed-residential-driveway",
         "intro": "When a storm hits, your lot, drive and walkways need to be open and safe, fast. Green Haven plows and clears snow for businesses and homes across Montgomery County, with salting and ice management to keep people on their feet.",
         "list_title": "Snow and ice services",
         "items": ["Parking lot plowing", "Driveway plowing", "Sidewalk and entryway clearing", "Salting and ice management", "Pre-storm monitoring and preparation", "Seasonal commercial snow contracts"],
-        "gallery": [("snow-removal-parking-lot", "Commercial parking lot cleared of snow"), ("snow-plowing-driveway", "Residential driveway after snow plowing"), ("company-truck-trailer", "Green Haven Outdoor Care truck and trailer")],
+        "gallery": [("snow-plowed-residential-driveway", "Long residential driveway plowed clean after a heavy snowfall"), ("snow-removal-parking-lot", "Commercial parking lot cleared of snow"), ("commercial-parking-lot-plowed-salted", "Commercial parking lot plowed and salted down to pavement"), ("commercial-lot-snow-ice-management", "Commercial lot plowed and treated for ice, seen from the plow truck"), ("snow-plowing-driveway", "Residential driveway after snow plowing"), ("company-truck-trailer", "Green Haven Outdoor Care truck and trailer")],
         "related": [("Lawn & Landscape Maintenance", "/lawn-care/"), ("Drainage Solutions", "/drainage-solutions/"), ("Contact Us", "/contact-us/")],
         "faqs": [
             ["Do you plow commercial parking lots?", "Yes. We plow and salt commercial lots, sidewalks and entryways in Montgomery County, and offer seasonal snow contracts for businesses."],
