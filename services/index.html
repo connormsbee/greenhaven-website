@@ -238,7 +238,7 @@
   <div>
     <span class="eyebrow" style="color:#a9dc7d">Free quote</span>
     <h2>Start Your Project the Right Way</h2>
-    <p class="lead" style="margin-top:16px">Tell us a little about your property and what you have in mind. We reply within one business day to set up your free on-site estimate.</p>
+    <p class="lead" style="margin-top:16px">Tell us a little about your property and what you have in mind. We reply the same day, often within hours, to set up your free on-site estimate.</p>
     <div class="contact-lines">
       <div><span>Call or text</span><a href="tel:+14845881664">(484) 588-1664</a></div>
       <div><span>Email</span><a href="mailto:connor@greenhavenoutdoor.com">connor@greenhavenoutdoor.com</a></div>
@@ -294,7 +294,7 @@
     let ok=false;
     try{const fd=new FormData(f);fd.append('page',location.pathname);const r=await fetch(f.action,{method:'POST',body:fd,headers:{Accept:'application/json'}});ok=r.ok}catch(err){}
     const d=document.createElement('div');d.className='done';
-    d.innerHTML=ok?'<h3>Thank you!</h3><p>Your request is in. We will reach out within one business day to set up your free estimate.</p>'
+    d.innerHTML=ok?'<h3>Thank you!</h3><p>Your request is in. We will reach out the same day, often within hours, to set up your free estimate.</p>'
       :'<h3>Almost there</h3><p>This preview is not connected to email yet. On the live site this sends straight to Green Haven. For now, call or text (484) 588-1664.</p>';
     f.replaceChildren(d);
   });

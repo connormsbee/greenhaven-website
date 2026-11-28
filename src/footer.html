@@ -27,7 +27,7 @@
     let ok=false;
     try{const fd=new FormData(f);fd.append('page',location.pathname);const r=await fetch(f.action,{method:'POST',body:fd,headers:{Accept:'application/json'}});ok=r.ok}catch(err){}
     const d=document.createElement('div');d.className='done';
-    d.innerHTML=ok?'<h3>Thank you!</h3><p>Your request is in. We will reach out within one business day to set up your free estimate.</p>'
+    d.innerHTML=ok?'<h3>Thank you!</h3><p>Your request is in. We will reach out the same day, often within hours, to set up your free estimate.</p>'
       :'<h3>Almost there</h3><p>This preview is not connected to email yet. On the live site this sends straight to Green Haven. For now, call or text (484) 588-1664.</p>';
     f.replaceChildren(d);
   });
