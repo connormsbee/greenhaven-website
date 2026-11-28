@@ -16,6 +16,11 @@ TOWNS = [
     ("lansdale", "Lansdale"), ("royersford", "Royersford"), ("limerick", "Limerick"),
     ("phoenixville", "Phoenixville"), ("audubon", "Audubon"), ("eagleville", "Eagleville"),
     ("perkiomenville", "Perkiomenville"),
+    ("green-lane", "Green Lane"),
+    ("hatfield", "Hatfield"),
+    ("gilbertsville", "Gilbertsville"),
+    ("pottstown", "Pottstown"),
+    ("king-of-prussia", "King of Prussia"),
 ]
 TOWN_LINKS = ", ".join(f'<a href="/landscaping-{s}-pa/">{n}</a>' for s, n in TOWNS)
 
