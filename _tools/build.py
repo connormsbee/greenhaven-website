@@ -43,6 +43,7 @@ def strip_tags(t):
 
 def build(page):
     raw = page.read_text()
+    raw = re.sub(r"^<!-- GENERATED[^\n]*-->\n", "", raw)
     m = re.match(r"<!--(.*?)-->\n", raw, re.S)
     fm = json.loads(m.group(1))
     body = raw[m.end():]
