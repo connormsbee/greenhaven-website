@@ -28,7 +28,7 @@ SERVICES = [
     {
         "rtag": "lawn", "slug": "lawn-care", "name": "Lawn & Landscape Maintenance",
         "h1": "Lawn Care &amp; Landscape Maintenance in Collegeville, PA",
-        "title": "Lawn Care & Landscape Maintenance in Collegeville, PA | Green Haven Outdoor Care",
+        "title": "Lawn Care & Maintenance in Collegeville, PA | Green Haven",
         "desc": "Weekly mowing, edging, bed care, pruning and seasonal cleanups for homes and businesses in Collegeville, Trappe and Montgomery County, PA. Free quotes.",
         "eyebrow": "Maintenance", "hero": "striped-lawn-large-property",
         "intro": "A sharp-looking property comes from showing up every week and doing the small things right. Our maintenance crews mow, trim, edge and blow every visit, keep beds clean, and handle the seasonal work so your lawn and landscape look cared for all season long.",
@@ -49,7 +49,7 @@ SERVICES = [
     {
         "rtag": "snow", "slug": "snow-removal", "name": "Snow Removal",
         "h1": "Snow Removal &amp; Plowing in Collegeville, PA",
-        "title": "Snow Removal & Plowing in Collegeville, PA | Green Haven Outdoor Care",
+        "title": "Snow Removal & Plowing in Collegeville, PA | Green Haven",
         "desc": "Commercial and residential snow plowing, sidewalk clearing and ice management in Collegeville, Trappe and Montgomery County, PA. Reliable, insured, local.",
         "eyebrow": "Winter services", "hero": "snow-plowed-residential-driveway",
         "intro": "When a storm hits, your lot, drive and walkways need to be open and safe, fast. Green Haven plows and clears snow for businesses and homes across Montgomery County, with salting and ice management to keep people on their feet.",
@@ -66,7 +66,7 @@ SERVICES = [
     {
         "rtag": "drainage", "slug": "drainage-solutions", "name": "Drainage Solutions",
         "h1": "Yard Drainage Solutions in Collegeville, PA",
-        "title": "Yard Drainage Solutions & French Drains in Collegeville, PA | Green Haven",
+        "title": "Yard Drainage & French Drains in Collegeville, PA",
         "desc": "French drains, downspout lines and regrading to fix standing water, soggy lawns and wet basements in Collegeville, Trappe and Montgomery County, PA. Free quotes.",
         "eyebrow": "Drainage", "hero": "french-drain-installation",
         "intro": "Standing water, a soggy lawn or water running toward your foundation are problems that only get worse. We find where the water is coming from and where it needs to go, then build a drainage fix that moves it away from your lawn, landscape and home.",
@@ -83,7 +83,7 @@ SERVICES = [
     {
         "rtag": "hardscape", "slug": "outdoor-living", "name": "Outdoor Living",
         "h1": "Fire Pits, Water Features &amp; Landscape Lighting in Collegeville, PA",
-        "title": "Fire Pits, Water Features & Landscape Lighting in Collegeville, PA | Green Haven",
+        "title": "Fire Pits, Water Features & Lighting | Green Haven",
         "desc": "Custom fire pits, water features and low-voltage landscape lighting built in Collegeville, Trappe and Montgomery County, PA. Turn your backyard into an outdoor living space.",
         "eyebrow": "Outdoor living", "hero": "fire-pit-boulders-flagstone-steps",
         "intro": "The patio is the start. Fire pits, water features and landscape lighting are what make a backyard the place everyone wants to be, from summer nights to cool fall evenings. We design and build them to match your patio and landscape.",
@@ -100,7 +100,7 @@ SERVICES = [
     {
         "rtag": "hardscape", "slug": "walkways-steps", "name": "Walkways & Steps",
         "h1": "Paver Walkways &amp; Steps in Collegeville, PA",
-        "title": "Paver Walkways & Stone Steps in Collegeville, PA | Green Haven Outdoor Care",
+        "title": "Paver Walkways & Stone Steps in Collegeville, PA",
         "desc": "Paver walkways, stone paths and steps built in Collegeville, Trappe and Montgomery County, PA. Safer, better-looking entries and paths. Get a free quote.",
         "eyebrow": "Hardscaping", "hero": "herringbone-paver-walkway-finished",
         "intro": "A walkway is the first thing guests touch at your home. We build paver walkways, natural stone paths and steps on a compacted base so they stay level and safe, and frame them with plantings that make the entry look finished.",
@@ -120,7 +120,7 @@ SERVICES = [
     {
         "rtag": "mulch", "slug": "mulch-installation", "name": "Mulch & Stone",
         "h1": "Mulch &amp; Stone Installation in Collegeville, PA",
-        "title": "Mulch & Decorative Stone Installation in Collegeville, PA | Green Haven",
+        "title": "Mulch & Stone Installation in Collegeville, PA",
         "desc": "Fresh mulch, decorative stone and hand-cut bed edges for homes and businesses in Collegeville, Trappe and Montgomery County, PA. Get a free quote.",
         "eyebrow": "Landscaping", "hero": "mulch-bed-front-entry",
         "intro": "Nothing refreshes a property faster than clean edges and fresh mulch. We weed and edge every bed, then install mulch or decorative stone at the right depth so beds look sharp, hold moisture and keep weeds down.",
@@ -148,7 +148,7 @@ def service_page(s):
         "faq_title": f"{s['name']} FAQs", "faqs": s["faqs"],
     }
     items = "".join(f"<li>{i}</li>" for i in s["items"])
-    gal = "".join(f'<img src="/img/{f}.webp" alt="{a}" loading="lazy">' for f, a in s["gallery"])
+    gal = "".join(f'<img src="/img/{f}.webp" alt="{a}" loading="lazy">' for f, a in s["gallery"] if f != s["hero"])
     rel = "".join(f'<a href="{h}">{n.replace("&", "&amp;")}</a>' for n, h in s["related"])
     return f"""{MARK}
 <!--{json.dumps(fm, indent=1)}-->
@@ -194,8 +194,8 @@ def town_page(slug, name):
     others = ", ".join(f'<a href="/landscaping-{s}-pa/">{n}</a>' for s, n in TOWNS if s != slug)
     fm = {
         "path": f"/landscaping-{slug}-pa/",
-        "title": f"Landscaping & Hardscaping in {name}, PA | Green Haven Outdoor Care",
-        "description": f"Paver patios, retaining walls, landscape design, maintenance and snow removal in {name}, PA from Green Haven Outdoor Care, a family-owned company based in Trappe. Free quotes.",
+        "title": f"{name}, PA Landscaping & Hardscaping | Green Haven",
+        "description": f"Patios, retaining walls, landscaping, lawn care and snow removal in {name}, PA. Family-owned, insured, 5.0 on Google. Free estimates.",
         "image": "/img/hero-paver-patio-garden-collegeville-pa.webp",
         "breadcrumbs": [["Home", "/"], ["Service Areas", "/#areas"], [f"{name}, PA", f"/landscaping-{slug}-pa/"]],
         "faq_title": f"Landscaping in {name}: FAQs",
