@@ -245,3 +245,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .clip{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center}
 .clip video{width:100%;border-radius:var(--r);background:#000;aspect-ratio:9/16;object-fit:cover}
 @media(max-width:700px){.clip{grid-template-columns:1fr}.clip video{max-width:320px;margin:auto}}
+
+#svc-map{height:440px;margin-top:30px;border-radius:var(--r);overflow:hidden;background:#e8eee3;z-index:0}
+@media(max-width:700px){#svc-map{height:340px}}
