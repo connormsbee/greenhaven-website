@@ -248,3 +248,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 #svc-map{height:440px;margin-top:30px;border-radius:var(--r);overflow:hidden;background:#e8eee3;z-index:0}
 @media(max-width:700px){#svc-map{height:340px}}
+.done{text-align:center;padding:30px 20px;border:1px solid rgba(169,220,125,.35);border-radius:var(--r);background:rgba(255,255,255,.04)}
+.done h3{color:#a9dc7d;font-size:30px;margin-bottom:10px}
+.done h3::before{content:"\2713";display:block;width:54px;height:54px;line-height:54px;margin:0 auto 14px;border-radius:50%;background:#2f6d1f;color:#fff;font-size:28px}
+.done p{font-size:18px}
+.done a{color:#a9dc7d}
