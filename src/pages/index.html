@@ -35,6 +35,22 @@
 
 <section class="hero">
   <img src="/img/hero-paver-patio-garden-collegeville-pa.webp" alt="Curved paver patio with new garden beds and plantings built by Green Haven Outdoor Care" fetchpriority="high">
+  <script>
+  /* Background video: loads /video/hero.mp4 when it exists. Skipped on phones, data saver and reduced motion; the photo shows instead. */
+  {
+    const h=document.currentScript.parentElement, c=navigator.connection||{};
+    if(matchMedia('(min-width:760px)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches && !c.saveData){
+      const v=document.createElement('video');
+      Object.assign(v,{muted:true,autoplay:true,loop:true,playsInline:true,preload:'auto'});
+      v.setAttribute('aria-hidden','true');
+      v.addEventListener('canplay',()=>{v.classList.add('on');v.play().catch(()=>{})},{once:true});
+      v.addEventListener('error',()=>v.remove(),{once:true});
+      const s=document.createElement('source');s.src='/video/hero.mp4';s.type='video/mp4';
+      s.addEventListener('error',()=>v.remove(),{once:true});
+      v.appendChild(s);h.insertBefore(v,h.querySelector('.wrap'));
+    }
+  }
+  </script>
   <div class="wrap">
     <span class="eyebrow">Collegeville · Trappe · Montgomery County, PA</span>
     <h1>Landscaping &amp; Hardscaping Built to Last</h1>
