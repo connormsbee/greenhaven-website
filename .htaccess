@@ -1,0 +1,3 @@
+# Block direct access to build sources and tools
+RedirectMatch 404 ^/(src|_tools)(/|$)
+RedirectMatch 404 /\.git

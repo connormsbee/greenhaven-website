@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /quote.php
+Disallow: /thank-you/
+
+Sitemap: https://greenhavenoutdoor.com/sitemap.xml

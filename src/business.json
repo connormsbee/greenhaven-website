@@ -1,0 +1,25 @@
+{
+  "@context":"https://schema.org",
+  "@type":["LocalBusiness","HomeAndConstructionBusiness"],
+  "@id":"https://greenhavenoutdoor.com/#business",
+  "name":"Green Haven Outdoor Care, LLC",
+  "url":"https://greenhavenoutdoor.com/",
+  "logo":"https://greenhavenoutdoor.com/img/logo-green.png",
+  "image":"https://greenhavenoutdoor.com/img/hero-paver-patio-garden-collegeville-pa.webp",
+  "telephone":"+1-484-588-1664",
+  "email":"connor@greenhavenoutdoor.com",
+  "founder":{"@type":"Person","name":"Connor Ormsbee"},
+  "foundingDate":"2023",
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"20:00"}],
+  "address":{"@type":"PostalAddress","streetAddress":"133 E First Ave, Unit 2","addressLocality":"Trappe","addressRegion":"PA","postalCode":"19426","addressCountry":"US"},
+  "areaServed":["Collegeville, PA","Trappe, PA","Schwenksville, PA","Skippack, PA","Harleysville, PA","Souderton, PA","Royersford, PA","Limerick, PA","Phoenixville, PA","Audubon, PA","Eagleville, PA","Perkiomenville, PA","Lansdale, PA","Montgomery County, PA"],
+  "knowsAbout":["Landscape design","Landscape installation","Paver patios","Retaining walls","Walkways","Fire pits","Water features","Landscape lighting","Drainage solutions","Lawn maintenance","Mulching","Snow removal"],
+  "hasOfferCatalog":{"@type":"OfferCatalog","name":"Landscaping services","itemListElement":[
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Landscape design and installation"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Paver patios and hardscaping"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Retaining walls"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Outdoor living: fire pits, water features, landscape lighting"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Drainage solutions"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Lawn and landscape maintenance"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Residential and commercial snow removal"}}]}
+}
