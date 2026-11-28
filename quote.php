@@ -75,10 +75,13 @@ $body .= "Lead source: " . ($lead['source'] !== '' ? $lead['source'] : 'Not give
 $body .= "Received: {$lead['received']}\n\n";
 $body .= "Project details:\n" . ($lead['message'] !== '' ? $lead['message'] : '(none)') . "\n";
 
+$subject  = preg_replace('/[^\x20-\x7E]/', '', $subject);
 $headers  = "From: Green Haven Website <{$FROM}>\r\n";
 $headers .= "Reply-To: " . str_replace(["\n", "\r"], '', $lead['email']) . "\r\n";
-$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+$headers .= "MIME-Version: 1.0\r\n";
+$headers .= "Content-Type: text/plain; charset=UTF-8";
 
-@mail($TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f' . $FROM);
+$sent = @mail($TO, $subject, $body, $headers, '-f' . $FROM);
+if (!$sent) error_log('Green Haven quote email failed for ' . $lead['email']);
 
 finish(true, $wantsJson);
