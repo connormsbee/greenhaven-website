@@ -50,6 +50,20 @@ def reviews_block(n, tag=None, title="What Our Customers Say"):
 """
 
 
+BA = json.loads((SRC / "beforeafter.json").read_text())
+
+
+def ba_block(keys):
+    out = []
+    for k in keys:
+        b = BA[k.strip()]
+        fig = lambda side, lab: (f'<figure><img src="/img/{b[side][0]}.webp" alt="{b[side][1]}" loading="lazy">'
+                                 f'<span class="ba-tag ba-{side}">{lab}</span></figure>')
+        out.append(f'<div class="ba"><div class="ba-pair">{fig("before", "Before")}{fig("after", "After")}</div>'
+                   f'<p><b>{b["title"]}</b> {b["note"]}</p></div>')
+    return '<div class="ba-list' + (' ba-2' if len(keys) > 1 else '') + '">' + "".join(out) + '</div>'
+
+
 def faq_html(title, faqs):
     items = "\n".join(
         f'    <details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>'
@@ -119,6 +133,7 @@ def build(page):
         title = parts[2] if len(parts) > 2 else "What Our Customers Say"
         return reviews_block(n, tag, title)
     body = re.sub(r"\{\{REVIEWS:([^}]*)\}\}", _rv, body)
+    body = re.sub(r"\{\{BA:([^}]*)\}\}", lambda m: ba_block(m.group(1).split(",")), body)
     body = body.replace("{{ALL_REVIEWS}}", review_cards(999))
     body = body.replace("{{REVIEW_TOTAL}}", str(REV["total"])).replace("{{GOOGLE_URL}}", REV["google_url"])
     if "{{FAQ}}" in body:

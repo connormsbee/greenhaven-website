@@ -232,3 +232,16 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .rv .av{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
 .rv small{display:block;color:var(--mute);font-weight:600;font-size:12.5px}
 .rv-more{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+/* before & after */
+.ba-list{display:grid;gap:28px}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
+.ba img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ba-tag{position:absolute;top:10px;left:10px;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;color:#fff}
+.ba-before{background:rgba(30,30,30,.78)}.ba-after{background:#2f6d1f}
+.ba p{margin:10px 2px 0;font-size:15px}
+.ba-2{grid-template-columns:1fr 1fr}
+@media(max-width:860px){.ba-2{grid-template-columns:1fr}}
+.clip{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center}
+.clip video{width:100%;border-radius:var(--r);background:#000;aspect-ratio:9/16;object-fit:cover}
+@media(max-width:700px){.clip{grid-template-columns:1fr}.clip video{max-width:320px;margin:auto}}
