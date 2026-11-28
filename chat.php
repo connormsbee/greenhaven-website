@@ -78,7 +78,7 @@ TXT;
 
 $payload = json_encode([
     'model' => $model,
-    'max_tokens' => 450,
+    'max_tokens' => 700,
     'system' => $system,
     'messages' => $msgs,
 ]);
@@ -108,9 +108,14 @@ $reply = '';
 foreach ($data['content'] as $block) if (($block['type'] ?? '') === 'text') $reply .= $block['text'];
 
 // --- Lead capture ---
-if (preg_match('/<lead>(.*?)<\/lead>/s', $reply, $m)) {
-    $reply = trim(str_replace($m[0], '', $reply));
-    $lead = json_decode($m[1], true);
+// The lead line may come back without its closing tag, so match loosely and always strip it.
+$lead = null;
+if (($pos = stripos($reply, '<lead')) !== false) {
+    $tail  = substr($reply, $pos);
+    $reply = trim(substr($reply, 0, $pos));
+    if (preg_match('/\{.*\}/s', $tail, $m)) $lead = json_decode($m[0], true);
+}
+if ($lead !== null) {
     if (is_array($lead) && !empty($lead['name']) && !empty($lead['phone'])) {
         $clean = fn($k, $n = 300) => preg_replace('/[\r\n]+/', ' ', mb_substr(trim((string)($lead[$k] ?? '')), 0, $n));
         $row = [
