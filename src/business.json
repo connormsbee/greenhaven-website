@@ -11,7 +11,7 @@
   "founder":{"@type":"Person","name":"Connor Ormsbee"},
   "foundingDate":"2023",
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"21:00"}],
-  "address":{"@type":"PostalAddress","streetAddress":"133 E First Ave, Unit 2","addressLocality":"Trappe","addressRegion":"PA","postalCode":"19426","addressCountry":"US"},
+  "address":{"@type":"PostalAddress","addressLocality":"Trappe","addressRegion":"PA","postalCode":"19426","addressCountry":"US"},
   "areaServed":["Collegeville, PA","Trappe, PA","Schwenksville, PA","Skippack, PA","Harleysville, PA","Souderton, PA","Royersford, PA","Limerick, PA","Phoenixville, PA","Audubon, PA","Eagleville, PA","Perkiomenville, PA","Green Lane, PA","Hatfield, PA","Gilbertsville, PA","Pottstown, PA","King of Prussia, PA","Lansdale, PA","Montgomery County, PA"],
   "knowsAbout":["Landscape design","Landscape installation","Paver patios","Retaining walls","Walkways","Fire pits","Water features","Landscape lighting","Drainage solutions","Lawn maintenance","Mulching","Snow removal"],
   "hasOfferCatalog":{"@type":"OfferCatalog","name":"Landscaping services","itemListElement":[
