@@ -20,6 +20,34 @@ header = (SRC / "header.html").read_text()
 footer = (SRC / "footer.html").read_text()
 quote = (SRC / "quote.html").read_text()
 business = json.loads((SRC / "business.json").read_text())
+REV = json.loads((SRC / "reviews.json").read_text())
+business["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": str(REV["rating"]), "reviewCount": REV["total"], "bestRating": "5"}
+business["sameAs"] = ["https://www.facebook.com/greenhavenoc", "https://www.instagram.com/greenhavenoc/", REV["google_url"]]
+
+
+def review_cards(n, tag=None):
+    rows = [r for r in REV["reviews"] if not tag or tag in r["tags"]]
+    if len(rows) < 2:
+        rows = REV["reviews"]
+    cards = []
+    for r in rows[:n]:
+        t = html.escape(r["text"])
+        if len(t) > 420:
+            t = t[:400].rsplit(" ", 1)[0] + "…"
+        cards.append(f'<article class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>{t}</p>'
+                     f'<div class="rv-by"><span class="av" aria-hidden="true">{html.escape(r["name"][0])}</span><span>{html.escape(r["name"])}<small>Google review</small></span></div></article>')
+    return "\n".join(cards)
+
+
+def reviews_block(n, tag=None, title="What Our Customers Say"):
+    return f"""<section class="band sand" id="reviews"><div class="wrap">
+  <span class="eyebrow">Reviews</span>
+  <h2>{title}</h2>
+  <div class="rv-top"><span class="rv-score"><span class="g" aria-hidden="true">G</span><span class="stars">★★★★★</span> {REV["rating"]:.1f} from {REV["total"]} Google reviews</span></div>
+  <div class="rv-grid">{review_cards(n, tag)}</div>
+  <div class="rv-more"><a class="btn btn-quote" href="#quote">Get a Free Quote</a><a class="more" href="/reviews/">Read more reviews →</a></div>
+</div></section>
+"""
 
 
 def faq_html(title, faqs):
@@ -85,6 +113,14 @@ def build(page):
         {k: v for k, v in g.items() if k != "@context"} for g in graph]}, indent=1)
 
     faq_block = faq_html(fm.get("faq_title", "Frequently Asked Questions"), faqs) if faqs else ""
+    def _rv(m):
+        parts = m.group(1).split(":")
+        n = int(parts[0]); tag = parts[1] if len(parts) > 1 and parts[1] else None
+        title = parts[2] if len(parts) > 2 else "What Our Customers Say"
+        return reviews_block(n, tag, title)
+    body = re.sub(r"\{\{REVIEWS:([^}]*)\}\}", _rv, body)
+    body = body.replace("{{ALL_REVIEWS}}", review_cards(999))
+    body = body.replace("{{REVIEW_TOTAL}}", str(REV["total"])).replace("{{GOOGLE_URL}}", REV["google_url"])
     if "{{FAQ}}" in body:
         body = body.replace("{{FAQ}}", faq_block)
     else:

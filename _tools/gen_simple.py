@@ -21,7 +21,7 @@ TOWN_LINKS = ", ".join(f'<a href="/landscaping-{s}-pa/">{n}</a>' for s, n in TOW
 
 SERVICES = [
     {
-        "slug": "lawn-care", "name": "Lawn & Landscape Maintenance",
+        "rtag": "lawn", "slug": "lawn-care", "name": "Lawn & Landscape Maintenance",
         "h1": "Lawn Care &amp; Landscape Maintenance in Collegeville, PA",
         "title": "Lawn Care & Landscape Maintenance in Collegeville, PA | Green Haven Outdoor Care",
         "desc": "Weekly mowing, edging, bed care, pruning and seasonal cleanups for homes and businesses in Collegeville, Trappe and Montgomery County, PA. Free quotes.",
@@ -38,7 +38,7 @@ SERVICES = [
         ],
     },
     {
-        "slug": "snow-removal", "name": "Snow Removal",
+        "rtag": "snow", "slug": "snow-removal", "name": "Snow Removal",
         "h1": "Snow Removal &amp; Plowing in Collegeville, PA",
         "title": "Snow Removal & Plowing in Collegeville, PA | Green Haven Outdoor Care",
         "desc": "Commercial and residential snow plowing, sidewalk clearing and ice management in Collegeville, Trappe and Montgomery County, PA. Reliable, insured, local.",
@@ -55,7 +55,7 @@ SERVICES = [
         ],
     },
     {
-        "slug": "drainage-solutions", "name": "Drainage Solutions",
+        "rtag": "drainage", "slug": "drainage-solutions", "name": "Drainage Solutions",
         "h1": "Yard Drainage Solutions in Collegeville, PA",
         "title": "Yard Drainage Solutions & French Drains in Collegeville, PA | Green Haven",
         "desc": "French drains, downspout lines and regrading to fix standing water, soggy lawns and wet basements in Collegeville, Trappe and Montgomery County, PA. Free quotes.",
@@ -72,7 +72,7 @@ SERVICES = [
         ],
     },
     {
-        "slug": "outdoor-living", "name": "Outdoor Living",
+        "rtag": "hardscape", "slug": "outdoor-living", "name": "Outdoor Living",
         "h1": "Fire Pits, Water Features &amp; Landscape Lighting in Collegeville, PA",
         "title": "Fire Pits, Water Features & Landscape Lighting in Collegeville, PA | Green Haven",
         "desc": "Custom fire pits, water features and low-voltage landscape lighting built in Collegeville, Trappe and Montgomery County, PA. Turn your backyard into an outdoor living space.",
@@ -89,7 +89,7 @@ SERVICES = [
         ],
     },
     {
-        "slug": "walkways-steps", "name": "Walkways & Steps",
+        "rtag": "hardscape", "slug": "walkways-steps", "name": "Walkways & Steps",
         "h1": "Paver Walkways &amp; Steps in Collegeville, PA",
         "title": "Paver Walkways & Stone Steps in Collegeville, PA | Green Haven Outdoor Care",
         "desc": "Paver walkways, stone paths and steps built in Collegeville, Trappe and Montgomery County, PA. Safer, better-looking entries and paths. Get a free quote.",
@@ -106,7 +106,7 @@ SERVICES = [
         ],
     },
     {
-        "slug": "mulch-installation", "name": "Mulch & Stone",
+        "rtag": "mulch", "slug": "mulch-installation", "name": "Mulch & Stone",
         "h1": "Mulch &amp; Stone Installation in Collegeville, PA",
         "title": "Mulch & Decorative Stone Installation in Collegeville, PA | Green Haven",
         "desc": "Fresh mulch, decorative stone and hand-cut bed edges for homes and businesses in Collegeville, Trappe and Montgomery County, PA. Get a free quote.",
@@ -170,6 +170,8 @@ def service_page(s):
   <div class="related">{rel}</div>
 </div></section>
 
+{{{{REVIEWS:3:{s.get('rtag','')}:What Customers Say}}}}
+
 {{{{FAQ}}}}
 """
 
@@ -214,6 +216,8 @@ def town_page(slug, name):
   </div>
   <p class="lead" style="margin-top:36px">We also serve {others}.</p>
 </div></section>
+
+{{{{REVIEWS:3::What Customers Say}}}}
 
 {{{{FAQ}}}}
 """

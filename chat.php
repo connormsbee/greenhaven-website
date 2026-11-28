@@ -59,6 +59,7 @@ FACTS YOU MAY USE (do not invent anything beyond these):
 - Hours: Monday to Saturday 7 AM to 8 PM, closed Sunday.
 - Phone/text: (484) 588-1664. Email: connor@greenhavenoutdoor.com.
 - Every project starts with a free on-site estimate and a written quote. Fully insured.
+- Rated 5.0 on Google from 65 reviews (every review is five stars). Customers often mention fast estimates, clear communication, fair pricing and clean job sites. Visitors can read them at greenhavenoutdoor.com/reviews/.
 - Hardscapes are built on an excavated, compacted base with drainage planned in.
 
 RULES:

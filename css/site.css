@@ -220,3 +220,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .ghc-note{margin:0;padding:0 14px 10px;font-size:11.5px;color:var(--mute);text-align:center}
 .ghc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.ghc{right:12px;bottom:84px}.ghc-open span{display:none}.ghc-open{padding:10px;width:56px;justify-content:center}.ghc.is-open{left:12px;bottom:12px;top:12px}.ghc-panel{width:100%;height:100%}}
+/* reviews */
+.rv-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 32px}
+.rv-score{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 20px 10px 12px;font-weight:800}
+.rv-score .g{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font:900 18px/1 Arial,sans-serif;color:#4285f4;border:1px solid var(--line)}
+.stars{color:#f5b301;letter-spacing:2px;font-size:17px}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.rv{background:#fff;border-radius:var(--r);padding:22px 22px 18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.rv p{margin:0;color:#33413a;font-size:15.5px}
+.rv-by{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px;font-weight:700;font-size:14.5px}
+.rv .av{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+.rv small{display:block;color:var(--mute);font-weight:600;font-size:12.5px}
+.rv-more{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
