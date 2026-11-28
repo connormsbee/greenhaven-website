@@ -15,7 +15,7 @@
       <img src="/img/favicon.png" alt="" width="26" height="26"><span class="ghc-full">Questions? Chat with us</span><span class="ghc-short">Chat with us</span>
     </button>
     <section class="ghc-panel" id="ghc-panel" role="dialog" aria-label="Green Haven chat assistant" hidden>
-      <header><img src="/img/favicon.png" alt="" width="34" height="34"><div><b>Green Haven Assistant</b><small>Answers in seconds · Mon–Sat team follow-up</small></div>
+      <header><img src="/img/favicon.png" alt="" width="34" height="34"><div><b>Green Haven Assistant</b><small>Answers in seconds · Every day 7 AM – 9 PM</small></div>
         <button class="ghc-x" type="button" aria-label="Close chat">×</button></header>
       <div class="ghc-log" aria-live="polite"></div>
       <div class="ghc-chips"></div>
