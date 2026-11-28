@@ -15,3 +15,16 @@ Redirect 301 /thank-you-form-submission/ /thank-you/
 # Old WordPress system addresses
 RedirectMatch 301 ^/index\.php/(.*)$ /$1
 RedirectMatch 301 ^/(feed|comments/feed)/?$ /
+
+# Pages always check for the latest version, so phones never show an old form or old text
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpg|jpeg|svg|mp4|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
