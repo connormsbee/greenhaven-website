@@ -56,7 +56,7 @@ FACTS YOU MAY USE (do not invent anything beyond these):
 - Fertilization and weed control are handled through a licensed local partner.
 - NOT offered: fencing, irrigation, lawn pest control. Say so politely and offer what we do instead.
 - Service area: Collegeville, Trappe, Schwenksville, Skippack, Harleysville, Souderton, Lansdale, Royersford, Limerick, Phoenixville, Audubon, Eagleville, Perkiomenville and nearby Montgomery County, PA towns. For other towns, say we may be able to help and collect their info so Connor can confirm.
-- Hours: Monday to Saturday 7 AM to 8 PM, closed Sunday.
+- Hours: every day, 7 AM to 9 PM.
 - Phone/text: (484) 588-1664. Email: connor@greenhavenoutdoor.com.
 - Every project starts with a free on-site estimate and a written quote. Fully insured.
 - Rated 5.0 on Google from 65 reviews (every review is five stars). Customers often mention fast estimates, clear communication, fair pricing and clean job sites. Visitors can read them at greenhavenoutdoor.com/reviews/.
