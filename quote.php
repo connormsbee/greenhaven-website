@@ -60,11 +60,11 @@ $lead = [
     'contact_pref' => in_array(field('contact_pref', 10), ['Text', 'Call', 'Email'], true) ? field('contact_pref', 10) : '',
 ];
 
-if ($lead['name'] === '' || $lead['phone'] === '' || $lead['address'] === '' || $lead['service'] === ''
+if ($lead['name'] === '' || $lead['phone'] === '' || $lead['service'] === ''
     || $lead['source'] === ''
     || ($lead['contact_pref'] === 'Email' && $lead['email'] === '')
     || ($lead['email'] !== '' && !filter_var($lead['email'], FILTER_VALIDATE_EMAIL))) {
-    finish(false, $wantsJson, 'Please fill in your name, phone, address, service, how you heard about us, and an email if you prefer email.');
+    finish(false, $wantsJson, 'Please fill in your name, phone, service, how you heard about us, and an email if you prefer email.');
 }
 
 // Backup copy first, so the lead is saved even if email fails.
@@ -89,7 +89,7 @@ $body .= "Phone:    {$lead['phone']}\n";
 $body .= "Email:    " . ($lead['email'] !== '' ? $lead['email'] : '(not given)') . "\n";
 $body .= "Preferred contact: " . ($lead['contact_pref'] !== '' ? $lead['contact_pref'] : '(not given)') . "\n";
 $body .= "Auto-reply: {$autoReply}\n";
-$body .= "Address:  {$lead['address']}\n";
+$body .= "Address:  " . ($lead['address'] !== '' ? $lead['address'] : '(not given)') . "\n";
 $body .= "Service:  {$lead['service']}\n";
 $body .= "Start:    " . ($lead['timeline'] !== '' ? $lead['timeline'] : '(not given)') . "\n";
 $body .= "Lead source: " . ($lead['source'] !== '' ? $lead['source'] : 'Not given') . "\n";
