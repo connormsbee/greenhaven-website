@@ -87,7 +87,10 @@ def strip_tags(t):
 
 
 def build(page):
-    raw = page.read_text()
+    return build_raw(page.read_text())
+
+
+def build_raw(raw):
     raw = re.sub(r"^<!-- GENERATED[^\n]*-->\n", "", raw)
     m = re.match(r"<!--(.*?)-->\n", raw, re.S)
     fm = json.loads(m.group(1))
@@ -116,6 +119,20 @@ def build(page):
             "provider": {"@id": SITE + "/#business"},
             "areaServed": business["areaServed"],
         })
+    if fm.get("article"):
+        a = fm["article"]
+        graph.append({
+            "@type": "BlogPosting",
+            "headline": fm["h1"],
+            "description": fm["description"],
+            "image": image,
+            "datePublished": a["date"],
+            "dateModified": a.get("updated", a["date"]),
+            "author": {"@type": "Organization", "name": "Green Haven Outdoor Care", "url": SITE + "/"},
+            "publisher": {"@id": SITE + "/#business"},
+            "mainEntityOfPage": url,
+            "articleSection": a["category"],
+        })
     faqs = fm.get("faqs") or []
     if faqs:
         graph.append({
@@ -137,6 +154,7 @@ def build(page):
         return reviews_block(n, tag, title)
     body = re.sub(r"\{\{REVIEWS:([^}]*)\}\}", _rv, body)
     body = re.sub(r"\{\{BA:([^}]*)\}\}", lambda m: ba_block(m.group(1).split(",")), body)
+    body = re.sub(r"\{\{LATEST_POSTS:(\d+)\}\}", lambda m: post_cards(POSTS[:int(m.group(1))]), body)
     body = body.replace("{{ALL_REVIEWS}}", review_cards(999))
     body = body.replace("{{REVIEW_TOTAL}}", str(REV["total"])).replace("{{GOOGLE_URL}}", REV["google_url"])
     if "{{FAQ}}" in body:
@@ -161,7 +179,7 @@ def build(page):
 <title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{fm.get('og_type', 'website')}">
 <meta property="og:site_name" content="Green Haven Outdoor Care">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
@@ -194,8 +212,135 @@ def build(page):
     return fm["path"]
 
 
+# ---------- blog ----------
+import datetime
+import markdown as _md
+
+CAT_SLUG = lambda c: re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")
+
+
+def load_posts():
+    posts = []
+    for f in sorted((SRC / "posts").glob("*.md")):
+        raw = f.read_text()
+        m = re.match(r"<!--(.*?)-->\n", raw, re.S)
+        fm = json.loads(m.group(1))
+        body_md = raw[m.end():]
+        fm["html"] = _md.markdown(body_md, extensions=["extra", "sane_lists"])
+        words = len(re.findall(r"\w+", body_md))
+        fm["minutes"] = max(2, round(words / 220))
+        fm["path"] = f"/blog/{fm['slug']}/"
+        if fm.get("draft"):
+            continue
+        posts.append(fm)
+    posts.sort(key=lambda p: p["date"], reverse=True)
+    return posts
+
+
+def nice_date(d):
+    dt = datetime.date.fromisoformat(d)
+    return dt.strftime("%B ") + str(dt.day) + dt.strftime(", %Y")
+
+
+def post_cards(posts):
+    if not posts:
+        return ""
+    cards = "".join(
+        f'<a class="post-card" href="{p["path"]}"><div class="post-img"><img src="{p["image"]}" alt="{html.escape(p["image_alt"], quote=True)}" loading="lazy"></div>'
+        f'<div class="post-body"><span class="post-cat">{html.escape(p["category"])}</span><h3>{html.escape(p["title"])}</h3>'
+        f'<p>{html.escape(p["description"])}</p><span class="post-meta">{nice_date(p["date"])} · {p["minutes"]} min read</span></div></a>'
+        for p in posts)
+    return f'<div class="post-grid">{cards}</div>'
+
+
+POSTS = load_posts() if (SRC / "posts").exists() else []
+
+
+def build_post(p, others):
+    fm = {
+        "path": p["path"],
+        "title": p.get("seo_title", p["title"] + " | Green Haven Outdoor Care"),
+        "h1": p["title"],
+        "description": p["description"],
+        "image": p["image"],
+        "hero_preload": p["image"],
+        "og_type": "article",
+        "breadcrumbs": [["Home", "/"], ["Blog", "/blog/"], [p["title"], p["path"]]],
+        "article": {"date": p["date"], "updated": p.get("updated", p["date"]), "category": p["category"]},
+        "faqs": p.get("faqs", []),
+        "faq_title": p.get("faq_title", "Common Questions"),
+    }
+    related = [o for o in others if o["category"] == p["category"]] + [o for o in others if o["category"] != p["category"]]
+    rel = ""
+    if related:
+        rel = f"""<section class="band sand"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Keep reading</span><h2>More From the Blog</h2></div><a class="more" href="/blog/">All articles →</a></div>
+  {post_cards(related[:3])}
+</div></section>
+"""
+    body = f"""<article class="band post"><div class="wrap">
+  <header class="post-head">
+    <span class="post-cat">{html.escape(p["category"])}</span>
+    <h1>{html.escape(p["title"])}</h1>
+    <p class="lead">{html.escape(p["description"])}</p>
+    <p class="post-meta">By the Green Haven Outdoor Care team · {nice_date(p["date"])} · {p["minutes"]} min read</p>
+  </header>
+  <figure class="post-hero"><img src="{p["image"]}" alt="{html.escape(p["image_alt"], quote=True)}" fetchpriority="high"></figure>
+  <div class="prose post-prose">
+{p["html"]}
+  </div>
+  <aside class="post-cta"><div><h2>Want a Pro to Handle It?</h2><p>Green Haven Outdoor Care serves homes and businesses across Collegeville, Trappe and Montgomery County. Free estimates, same-day replies.</p></div><div class="cta-row"><a class="btn btn-quote" href="#quote">Get a Free Quote</a><a class="btn btn-ghost" href="tel:+14845881664">Call (484) 588-1664</a></div></aside>
+</div></article>
+{{{{FAQ}}}}
+{rel}"""
+    raw = "<!--" + json.dumps(fm) + "-->\n" + body
+    return build_raw(raw)
+
+
+def build_blog_index():
+    cats = []
+    for p in POSTS:
+        if p["category"] not in cats:
+            cats.append(p["category"])
+    chips = '<button class="chip on" data-cat="all">All</button>' + "".join(
+        f'<button class="chip" data-cat="{CAT_SLUG(c)}">{html.escape(c)}</button>' for c in cats)
+    cards = post_cards(POSTS).replace('<a class="post-card"', '<a class="post-card"')
+    for p in POSTS:
+        cards = cards.replace(f'<a class="post-card" href="{p["path"]}"', f'<a class="post-card" data-cat="{CAT_SLUG(p["category"])}" href="{p["path"]}"', 1)
+    fm = {
+        "path": "/blog/",
+        "title": "Landscaping Tips & How-To Guides | Green Haven Outdoor Care Blog",
+        "description": "How-to guides, best practices and seasonal landscaping tips for homeowners in Collegeville, Trappe and Montgomery County, PA, from the Green Haven Outdoor Care crew.",
+        "image": POSTS[0]["image"] if POSTS else "/img/hero-paver-patio-garden-collegeville-pa.webp",
+        "breadcrumbs": [["Home", "/"], ["Blog", "/blog/"]],
+    }
+    body = f"""<section class="band blog-top"><div class="wrap">
+  <span class="eyebrow">The Green Haven blog</span>
+  <h1>Landscaping Tips, How-To's &amp; Ideas</h1>
+  <p class="lead" style="margin-top:16px">Practical advice from our crew for homeowners in Montgomery County: how to care for your yard and hardscapes, what to plan each season, and ideas for your next project.</p>
+  <div class="chips" role="group" aria-label="Filter articles by topic">{chips}</div>
+  {cards}
+</div></section>
+<script>
+{{
+  const chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.post-card[data-cat]');
+  chips.forEach(c=>c.addEventListener('click',()=>{{chips.forEach(x=>x.classList.toggle('on',x===c));const k=c.dataset.cat;cards.forEach(a=>a.hidden=!(k==='all'||a.dataset.cat===k))}}));
+}}
+</script>
+"""
+    return build_raw("<!--" + json.dumps(fm) + "-->\n" + body)
+
+
+def build_blog():
+    out = []
+    for p in POSTS:
+        out.append(build_post(p, [o for o in POSTS if o is not p]))
+    out.append(build_blog_index())
+    return out
+
+
 if __name__ == "__main__":
-    built = [build(p) for p in sorted((SRC / "pages").glob("*.html"))]
+    built = [build(p) for p in sorted((SRC / "pages").glob("*.html"))] + build_blog()
     paths = sorted(built)
     sitemap = "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in paths)
     (ROOT / "sitemap.xml").write_text(
