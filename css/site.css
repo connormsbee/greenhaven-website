@@ -410,3 +410,12 @@ main section.band.sand + section.band.sand::before{content:"";position:absolute;
 /* Google "G" logo on review badge and cards */
 .rv-score .g img{width:20px;height:20px;display:block}
 .rv-g{margin-left:auto;width:22px;height:22px;flex:none;align-self:flex-end}
+/* about page: tighter spacing, photos fill their column */
+.ab-top{padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(36px,5vw,60px)}
+.ab-top .about{align-items:stretch}
+.ab-top .about .ph{aspect-ratio:auto;min-height:420px}
+.ab-top .facts{margin:20px 0}
+.ab-crew{padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(40px,5vw,72px)}
+.ab-crew .twocol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+@media(max-width:560px){.ab-top .facts{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.ab-top .about .ph{min-height:0;aspect-ratio:4/4.4}.ab-crew .twocol{grid-template-columns:1fr}}
