@@ -104,3 +104,61 @@ TOWN_COPY = {
 "We also provide lawn mowing, cleanups, mulch, leaf removal and snow plowing for Pennsburg homes and businesses. Get a free quote with the form below or call or text (484) 588-1664."
 ],
 }
+
+
+# Extra town-specific content (local guide + local FAQs + meta description).
+# Every fact here was checked against an official municipal page or public source (Nov 28, 2026).
+# Keep permit wording general ("check with...") because rules and fees change.
+TOWN_EXTRA = {
+"collegeville": {
+"description": "Patios, retaining walls, landscaping and drainage in Collegeville, PA, from a crew based next door in Trappe. Local permit tips and free estimates.",
+"guide": [
+["Which office handles permits for my Collegeville project?",
+ "A Collegeville mailing address does not always mean Collegeville Borough. Many 19426 homes are actually in Upper Providence, Lower Providence, Perkiomen or Skippack townships, and each has its own permit office and rules. Collegeville Borough lists patios among the projects that need a permit through Borough Hall at 491 E. Main Street, and Perkiomen Township uses a zoning permit with a plot plan for patios and walkways. We help you figure out which municipality you are in before your project is scheduled, and as the homeowner you pull the permit."],
+["What is the ground like in Collegeville yards?",
+ "Much of central Montgomery County sits on the red shale and sandstone of the Triassic Lowlands. In Collegeville that often means a few feet of silty, clay-rich soil over shale, which is why digging for a patio base can hit rock and why water tends to sit on flatter lots instead of soaking in. We plan around it with a compacted 8-inch minimum base, clean stone behind every retaining wall, and drainage such as French drains and dry wells where a yard stays wet."],
+["Where in Collegeville do we work?",
+ "We serve all of Collegeville, from the streets near Ursinus College and Main Street to neighborhoods near Hunsberger Woods on East Ninth Avenue, Community Park, Welakamike Creekside Park and the Perkiomen Trail, plus Waterworks Park at the Trappe line. Because we are based right next door in Trappe, Collegeville estimates are easy to schedule."]
+],
+"faqs": [
+["Do I need a permit for a paver patio in Collegeville, PA?",
+ "Usually, yes. Collegeville Borough lists patios among the projects that need a permit, and the surrounding townships with Collegeville mailing addresses have their own rules. Check with your borough or township first; the homeowner pulls the permit, and we can give you the patio size and plan details the application asks for."],
+["Is Green Haven close to Collegeville?",
+ "Yes. We are based in Trappe, right next to Collegeville, so our crews are in the area regularly."]
+]
+},
+"harleysville": {
+"description": "Patios, retaining walls, landscaping and lawn care in Harleysville and Lower Salford Township, PA. Local permit and setback tips. Free estimates.",
+"guide": [
+["Do I need a permit for a patio in Harleysville?",
+ "Most of Harleysville is in Lower Salford Township, whose residential permit application at the township building at 379 Main Street covers uncovered decks and patios, driveways and fences. The township zoning code also generally keeps patios and other outdoor living areas at least 10 feet from side and rear property lines and out of the front yard setback. Parts of the Harleysville area fall in Salford or Upper Salford townships instead, and Salford Township requires zoning permits for patios, decks and retaining walls. Check with your township before work starts; the homeowner pulls the permit, and we plan your patio so it fits the setbacks."],
+["What should Harleysville homeowners know about their soil?",
+ "Lower Salford sits in the red shale country of the Triassic Lowlands that covers much of central Montgomery County. Soils formed from that shale tend to be silty with clay and shale fragments, often over bedrock within a few feet. That is good news for a solid patio base, but it means heavy rain can run off instead of soaking in. We grade every patio to shed water away from the house and add French drains, dry wells or catch basins where runoff collects."],
+["Where in the Harleysville area do we work?",
+ "Lower Salford includes the villages of Harleysville, Lederach, Mainland and Vernfield, centered on Route 63 (Main Street) and Route 113 (Harleysville Pike). We serve homeowners all around the township, from the streets near Alderfer Park, Groff's Mill Park and the Heckler Plains Farmstead to newer developments, along with HOAs and businesses."]
+],
+"faqs": [
+["How far do patios have to be from the property line in Lower Salford Township?",
+ "The Lower Salford zoning code generally requires decks, patios and other outdoor living areas to be set back at least 10 feet from side and rear property lines and kept out of the front yard setback, unless your zoning district says otherwise. Confirm with the township for your lot; we design every patio to fit."],
+["Does Green Haven offer lawn maintenance in Harleysville?",
+ "Yes. We offer weekly lawn mowing, cleanups and mulch for homes and businesses in Harleysville. Availability depends on our route, so reach out for a free quote."]
+]
+},
+"souderton": {
+"description": "Paver patios, walkways, landscaping and drainage in Souderton and the Indian Valley, PA. Local permit and stormwater tips. Free estimates.",
+"guide": [
+["Do I need a permit for a patio in Souderton?",
+ "Yes. Souderton Borough lists concrete and paver patio installation among the common projects that need a permit, through the borough office at 31 W. Summit Street. The borough also has stormwater rules for new hard surfaces: projects that add more than 1,000 square feet of impervious area, such as a large patio plus a walkway, call for a small-project stormwater plan. We keep track of your total square footage while we design, and the homeowner pulls the permit."],
+["How do we handle smaller in-town lots?",
+ "Much of Souderton is an older borough with homes close together on smaller lots, so space and water both have to be planned. A well-sized patio, a new front walkway or a set of paver steps can change how a small yard works. Because a neighbor's yard is often only a few feet away, we grade patios so water runs where it should and use French drains, dry wells or channel drains to handle downspout runoff instead of sending it next door."],
+["Where in the Souderton area do we work?",
+ "We serve all of Souderton borough and the Indian Valley, including Franconia Township and neighboring Telford, near Rotary Park on Wile Avenue, West Street Park along the Skippack Creek, the Indian Valley Public Library and the Route 113 corridor toward Harleysville."]
+],
+"faqs": [
+["Will my Souderton patio need a stormwater plan?",
+ "It depends on size. Souderton Borough's stormwater rules call for a small-project stormwater plan when a project adds more than 1,000 square feet of impervious surface. Most patios are smaller than that, but a big patio plus a walkway or driveway expansion can cross it. Check with the borough; we will give you the square footage of your design."],
+["Do you work in Telford and Franconia too?",
+ "Yes. Along with Souderton borough, we serve Telford, Franconia Township and the rest of the Indian Valley."]
+]
+},
+}
