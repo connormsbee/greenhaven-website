@@ -312,7 +312,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .why-copy .lead{margin-top:16px}
 .why-cards{display:grid;gap:16px;margin-top:32px}
 .why-card{display:flex;gap:20px;align-items:flex-start;background:var(--deep);color:#fff;border-radius:var(--r);padding:24px 26px;box-shadow:0 14px 34px rgba(14,35,17,.16);max-width:600px}
-.why-card:nth-child(2){margin-left:28px}.why-card:nth-child(3){margin-left:56px}.why-card:nth-child(4){margin-left:28px}
+.why-card:nth-child(2){margin-left:32px}.why-card:nth-child(3){margin-left:64px}
 .why-ic{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:#4fc22a;color:var(--deep)}
 .why-card h3{font-size:clamp(17px,1.6vw,20px);text-transform:uppercase;letter-spacing:.01em;color:#fff}
 .why-card p{margin:8px 0 0;color:#c3d3bd;font-size:15.5px;line-height:1.6}
