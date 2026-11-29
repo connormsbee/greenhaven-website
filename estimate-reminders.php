@@ -6,7 +6,7 @@
 // visits starting in about an hour, and texts the client once from (484) 588-1664 via Quo.
 //
 // Which events count (Connor, Nov 29, 2026):
-//  - Title starts with "Estimate" (e.g. "Estimate – Barb Decker"), or
+//  - Title has the word "estimate" anywhere (e.g. "Estimate – Barb Decker", "Smith estimate"), whoever created it, or
 //  - A booking made through his Google Calendar booking link (description has "Booked by").
 // Skips: cancelled events, events with no phone number, anything already reminded,
 // and any reminder that would go out before 7 AM or after 8 PM.
@@ -69,7 +69,9 @@ foreach (explode("BEGIN:VEVENT", $ics) as $i => $chunk) {
     if (!$e['start'] || $e['status'] === 'CANCELLED') continue;
     $mins = ($e['start']->getTimestamp() - $now) / 60;
     if ($mins < ER_MIN_BEFORE || $mins > ER_MAX_BEFORE) continue;
-    $isEstimate = preg_match('/^\s*estimate\b/i', $e['summary']) || stripos($e['desc'], 'Booked by') !== false;
+    $isEstimate = preg_match('/\bestimates?\b/i', $e['summary']) || stripos($e['desc'], 'Booked by') !== false;
+    // Not a visit: to-do style events like "Send estimate to Bob" or "Write Smith estimate".
+    if (preg_match('/\b(send|email|text|write|create|finish|follow|review|call)\b/i', $e['summary'])) $isEstimate = false;
     if (!$isEstimate) continue;
     $events[] = $e;
 }
