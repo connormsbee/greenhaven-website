@@ -17,7 +17,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}
 h3{font-size:clamp(19px,1.8vw,22px);font-weight:700;letter-spacing:-.01em}
 p{margin:0 0 1em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
-.band{padding:clamp(56px,8vw,110px) 0}
+.band{padding:clamp(44px,5.5vw,76px) 0}
 .eyebrow{font-weight:700;font-size:14px;color:var(--g);margin-bottom:12px;display:block}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:62ch}
 h2+.lead,h2+p{margin-top:16px}
@@ -345,7 +345,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .pros-grid{transform:translateY(-50%);gap:20px}
   .pros .pro{background:#0b1d0e;border:1px solid rgba(122,217,74,.35);box-shadow:0 20px 44px rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.04) inset}
   .pros .pro:hover{box-shadow:0 26px 54px rgba(0,0,0,.45)}
-  .pros + .band{padding-top:calc(clamp(56px,8vw,110px) + 150px)}
+  .pros + .band{padding-top:calc(clamp(44px,5.5vw,76px) + 150px)}
 }
 @media(max-width:1020px){
   .hero.has-pros .wrap{padding-bottom:calc(clamp(40px,6vw,72px) + 34px)}
@@ -398,3 +398,5 @@ main section.band:not(.sand):not(.dark) + section.band:not(.sand):not(.dark),
 main section.band.sand + section.band.sand{position:relative}
 main section.band:not(.sand):not(.dark) + section.band:not(.sand):not(.dark)::before,
 main section.band.sand + section.band.sand::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;width:min(1100px,calc(100% - 40px));height:2px;background:var(--g);opacity:.55;pointer-events:none}
+/* no stray bottom margin inside sections */
+.band .wrap>:last-child{margin-bottom:0}
