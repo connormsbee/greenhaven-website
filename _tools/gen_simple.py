@@ -22,6 +22,8 @@ TOWNS = [
     ("gilbertsville", "Gilbertsville"),
     ("pottstown", "Pottstown"),
     ("king-of-prussia", "King of Prussia"),
+    ("north-wales", "North Wales"),
+    ("pennsburg", "Pennsburg"),
 ]
 TOWN_LINKS = ", ".join(f'<a href="/landscaping-{s}-pa/">{n}</a>' for s, n in TOWNS)
 
