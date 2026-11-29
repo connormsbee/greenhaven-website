@@ -38,7 +38,7 @@ def review_cards(n, tag=None):
         if len(t) > 420:
             t = t[:400].rsplit(" ", 1)[0] + "…"
         cards.append(f'<article class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>{t}</p>'
-                     f'<div class="rv-by"><span class="av" aria-hidden="true">{html.escape(r["name"][0])}</span><span>{html.escape(r["name"])}<small>Google review</small></span></div></article>')
+                     f'<div class="rv-by"><span class="av" aria-hidden="true">{html.escape(r["name"][0])}</span><span>{html.escape(r["name"])}<small>Google review</small></span><img class="rv-g" src="/img/google-g.png" alt="Google" width="22" height="22" loading="lazy"></div></article>')
     return "\n".join(cards)
 
 
@@ -46,7 +46,7 @@ def reviews_block(n, tag=None, title="What Our Customers Say"):
     return f"""<section class="band sand" id="reviews"><div class="wrap">
   <span class="eyebrow">Reviews</span>
   <h2>{title}</h2>
-  <div class="rv-top"><span class="rv-score"><span class="g" aria-hidden="true">G</span><span class="stars">★★★★★</span> {REV["rating"]:.1f} from {REV["total"]} Google reviews</span></div>
+  <div class="rv-top"><span class="rv-score"><span class="g" aria-hidden="true"><img src="/img/google-g.png" alt="" width="20" height="20"></span><span class="stars">★★★★★</span> {REV["rating"]:.1f} from {REV["total"]} Google reviews</span></div>
   <div class="rv-grid">{review_cards(n, tag)}</div>
   <div class="rv-more"><a class="btn btn-quote" href="#quote">Get a Free Quote</a><a class="more" href="/reviews/">Read more reviews →</a></div>
 </div></section>

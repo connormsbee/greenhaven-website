@@ -416,3 +416,6 @@ main section.band.sand + section.band.sand::before{content:"";position:absolute;
 @media(max-width:900px){.pcar-track figure{flex-basis:calc((100% - 16px)/2);height:320px}}
 @media(max-width:600px){.pcar-track figure{flex-basis:82%;height:300px}.pcar-btn{display:none}}
 @media(prefers-reduced-motion:reduce){.pcar-track{scroll-behavior:auto}.pcar-track figure,.pcar-track img{transition:none}.pcar-track figure:hover{transform:none}}
+/* Google "G" logo on review badge and cards */
+.rv-score .g img{width:20px;height:20px;display:block}
+.rv-g{margin-left:auto;width:22px;height:22px;flex:none;align-self:flex-end}
