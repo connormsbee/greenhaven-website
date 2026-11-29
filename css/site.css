@@ -101,13 +101,6 @@ header.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px so
 .step b{display:block;color:#a9dc7d;font-size:14px;margin-bottom:8px}
 .step p{color:#c3d3bd;font-size:15px;margin:10px 0 0}
 /* projects */
-.proj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:14px}
-.proj figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
-.proj figure:nth-child(1){grid-column:span 2;grid-row:span 2}
-.proj figure:nth-child(6),.proj figure:nth-child(7){grid-column:span 2}
-.proj img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.proj figure:hover img{transform:scale(1.05)}
-.proj figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;color:#fff;font-weight:700;font-size:14.5px;background:linear-gradient(transparent,rgba(0,0,0,.72))}
 /* about */
 .about{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .about .ph{aspect-ratio:3/3.6}
@@ -166,8 +159,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 }
 @media(max-width:760px){
   .split,.about,.quote{grid-template-columns:1fr}.split.flip .ph{order:0}
-  .proj{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
-  .proj figure:nth-child(6){grid-column:span 1}.proj figure:nth-child(7){grid-column:span 2}
   form{grid-template-columns:1fr}
   .ticks{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr 1fr}

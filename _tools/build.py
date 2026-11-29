@@ -327,7 +327,7 @@ def build_blog_index():
         cards = cards.replace(f'<a class="post-card" href="{p["path"]}"', f'<a class="post-card" data-cat="{CAT_SLUG(p["category"])}" href="{p["path"]}"', 1)
     fm = {
         "path": "/blog/",
-        "title": "Landscaping Tips & How-To Guides | Green Haven Outdoor Care Blog",
+        "title": "Landscaping Tips & How-To Guides | Green Haven Blog",
         "description": "How-to guides, best practices and seasonal landscaping tips for homeowners in Collegeville, Trappe and Montgomery County, PA, from the Green Haven Outdoor Care crew.",
         "image": POSTS[0]["image"] if POSTS else "/img/hero-paver-patio-garden-collegeville-pa.webp",
         "breadcrumbs": [["Home", "/"], ["Blog", "/blog/"]],
