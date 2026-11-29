@@ -1,16 +1,17 @@
 /* VOICE: confident local builder, plain words, lots of proof (real job photos)
    IDEA: a job site board: big photos of finished work, short bold labels, a quote button never far away
    PICTURE: full-bleed patio + garden photo under a deep-green wash
-   COLOUR+TYPE: logo green #2a7216 on deep forest #0e2311 and white; Montserrat 800/900 headers, Montserrat body
+   COLOUR+TYPE: logo green #2a7216 on deep forest #0e2311 and white; Archivo Expanded headers/buttons (var --hf, Google Fonts), Montserrat body
    LAYOUT: Mulder-style alternating image/text bands, project grid, ZS-style service + town links */
 @font-face{font-family:"Montserrat";src:url(/fonts/montserrat.ttf) format("truetype");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--g:#2a7216;--g2:#3d8f24;--deep:#0e2311;--deep2:#163419;--sand:#efe9dc;--bg:#fff;--ink:#14201a;--mute:#4d5a52;--line:#dfe5dc;--r:14px}
+:root{color-scheme:light;--hf:"Archivo",system-ui,sans-serif;--g:#2a7216;--g2:#3d8f24;--deep:#0e2311;--deep2:#163419;--sand:#efe9dc;--bg:#fff;--ink:#14201a;--mute:#4d5a52;--line:#dfe5dc;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Montserrat",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:"Montserrat",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h1,h2,h3,h4,.btn,.eyebrow,.more,summary,.facts b,.menu>li>a,.ghc-open,.rv-score,.rv .av,.ba-tag{font-family:var(--hf);font-stretch:112%;font-variation-settings:"wdth" 112}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
 h1{font-size:clamp(36px,5.6vw,64px);font-weight:900}
 h2{font-size:clamp(28px,3.6vw,44px)}
 h3{font-size:clamp(19px,1.8vw,22px);font-weight:700;letter-spacing:-.01em}
@@ -204,7 +205,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 @media(max-width:860px){.twocol{grid-template-columns:1fr}.aside{position:static}.gal{grid-template-columns:1fr 1fr}}
 /* chat assistant */
 .ghc{position:fixed;right:20px;bottom:20px;z-index:80;font-size:15px}
-.ghc-open{display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:10px 20px 10px 12px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);min-height:52px}
+.ghc-open{display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:10px 20px 10px 12px;font:inherit;font-weight:800;font-family:var(--hf);font-stretch:112%;font-variation-settings:"wdth" 112;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);min-height:52px}
 .ghc-open img{background:#fff;border-radius:50%;padding:3px}
 .ghc.is-open .ghc-open{display:none}
 .ghc-panel{width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden}
@@ -245,7 +246,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ba figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
 .ba img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.ba-tag{position:absolute;top:10px;left:10px;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;color:#fff}
+.ba-tag{position:absolute;top:10px;left:10px;font:800 12px/1 var(--hf);font-stretch:112%;font-variation-settings:"wdth" 112;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:6px;color:#fff}
 .ba-before{background:rgba(30,30,30,.78)}.ba-after{background:#2f6d1f}
 .ba p{margin:10px 2px 0;font-size:15px}
 .ba-2{grid-template-columns:1fr 1fr}

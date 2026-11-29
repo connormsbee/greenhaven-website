@@ -170,6 +170,8 @@ def build(page):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preload" href="/fonts/montserrat.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700..900&display=swap">
 {preload}<link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">
 {schema}
