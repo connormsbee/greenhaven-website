@@ -151,12 +151,12 @@ function gh_tell_connor($subject, $text) {
     @mail(GH_CONNOR, preg_replace('/[^\x20-\x7E]/', '', $subject), $text, $headers, '-f' . GH_MAIL_FROM);
 }
 
-// Don't reply twice to the same phone within 3 days (double submits, re-sends).
+// Never auto-reply to the same phone twice (form + text, any channel). Kept for a year.
 function gh_recently_replied($e164, $mark = false) {
     if ($e164 === '') return false;
     $f = gh_private_dir() . '/lead-replied.json';
     $seen = is_file($f) ? (array)json_decode((string)@file_get_contents($f), true) : [];
-    $cut = time() - 3 * 86400;
+    $cut = time() - 365 * 86400;
     $seen = array_filter($seen, fn($t) => $t > $cut);
     $hit = isset($seen[$e164]);
     if ($mark) { $seen[$e164] = time(); @file_put_contents($f, json_encode($seen), LOCK_EX); }
@@ -193,7 +193,7 @@ function gh_auto_reply($lead) {
     if ($pref !== 'Text' && $pref !== 'Email') return 'skipped - no contact preference given, you reply.';
 
     $e164 = gh_e164($lead['phone']);
-    if (gh_recently_replied($e164)) return 'skipped - already auto-replied to this number in the last 3 days.';
+    if (gh_recently_replied($e164)) return 'skipped - this number already got an auto-reply.';
     $known = gh_known_contact($e164, gh_quo_key());
     if ($known === true) return 'skipped - this number already has a conversation with you in Quo (existing contact), you reply.';
 
