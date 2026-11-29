@@ -133,7 +133,8 @@ if ($req === '' || mb_strlen($req) > 60) $req = 'your landscaping';
 $text = 'Hi' . ($first !== '' ? " $first" : '') . ', this is Connor from Green Haven Outdoor Care. Thank you for reaching out! '
       . "We would be happy to help with $req. Do you have any time to meet and discuss details? "
       . 'You can pick a time that works for you here: ' . GH_BOOKING_LINK
-      . ' If none of those times work, just reply with a day and time that is better for you. Thanks!';
+      . ' If none of those times work, just reply with a day and time that is better for you.'
+      . GH_SIGNOFF;
 
 $lead = ['name' => $first !== '' ? $first : 'Text lead', 'phone' => $from, 'email' => '', 'service' => $req,
          'contact_pref' => 'Text', 'custom_message' => $text, 'source' => 'Text to business line'];

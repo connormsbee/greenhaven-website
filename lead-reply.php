@@ -29,6 +29,7 @@ const GH_MAIL_FROM    = 'email@greenhavenoutdoor.com';
 const GH_TZ           = 'America/New_York';
 const GH_OPEN_HOUR    = 7;   // first hour customer messages may go out
 const GH_CLOSE_HOUR   = 20;  // messages stop at 8:00 PM
+const GH_SIGNOFF      = "\n\nThank you!\n- Connor\nGreen Haven Outdoor Care";
 
 function gh_private_dir() {
     $root = $_SERVER['DOCUMENT_ROOT'] ?? '';
@@ -100,7 +101,8 @@ function gh_message($lead) {
     return 'Hi ' . gh_first_name($lead['name']) . ', this is Connor from Green Haven Outdoor Care. '
          . 'Thank you for reaching out! We would be happy to help with ' . gh_request_words($lead['service']) . '. '
          . 'Do you have any time to meet and discuss details? You can pick a time that works for you here: '
-         . GH_BOOKING_LINK . ' If none of those times work, just reply with a day and time that is better for you. Thanks!';
+         . GH_BOOKING_LINK . ' If none of those times work, just reply with a day and time that is better for you.'
+         . GH_SIGNOFF;
 }
 
 function gh_quo($method, $path, $key, $body = null) {
@@ -137,7 +139,7 @@ function gh_send_text($e164, $text, $key) {
 
 function gh_send_email($to, $text) {
     if ($to === '' || !filter_var($to, FILTER_VALIDATE_EMAIL)) return false;
-    $body = $text . "\n\nConnor Ormsbee\nGreen Haven Outdoor Care, LLC\n(484) 588-1664\nhttps://greenhavenoutdoor.com\n";
+    $body = $text . "\n(484) 588-1664\nhttps://greenhavenoutdoor.com\n";
     $headers  = "From: Connor at Green Haven Outdoor Care <" . GH_MAIL_FROM . ">\r\n";
     $headers .= "Reply-To: " . GH_CONNOR . "\r\n";
     $headers .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
