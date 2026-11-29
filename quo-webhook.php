@@ -124,7 +124,7 @@ qw_log("$from AI: $verdict / " . ($v['confidence'] ?? '?') . ' / snow=' . json_e
 if (($v['is_lead'] ?? false) !== true || ($v['confidence'] ?? '') !== 'certain') exit;
 if (($v['is_snow'] ?? false) === true) exit;
 
-// 4. Build the text (same voice as the website reply; asks for the address if they didn't give it).
+// 4. Build the text (same as the website reply; no address ask - Connor gets it after the estimate is booked).
 $first = trim(preg_replace('/[^\p{L}\'\- ]/u', '', (string)($v['first_name'] ?? '')));
 $first = $first !== '' ? mb_convert_case(mb_strtolower(explode(' ', $first)[0]), MB_CASE_TITLE) : '';
 $req = trim(preg_replace('/[^\p{L}\p{N},&\'\- ]/u', '', mb_strtolower((string)($v['request'] ?? ''))));
@@ -133,9 +133,7 @@ if ($req === '' || mb_strlen($req) > 60) $req = 'your landscaping';
 $text = 'Hi' . ($first !== '' ? " $first" : '') . ', this is Connor from Green Haven Outdoor Care. Thank you for reaching out! '
       . "We would be happy to help with $req. Do you have any time to meet and discuss details? "
       . 'You can pick a time that works for you here: ' . GH_BOOKING_LINK
-      . ' If none of those times work, just reply with a day and time that is better for you.'
-      . (($v['gave_address'] ?? false) ? '' : ' Could you also send me the property address?')
-      . ' Thanks!';
+      . ' If none of those times work, just reply with a day and time that is better for you. Thanks!';
 
 $lead = ['name' => $first !== '' ? $first : 'Text lead', 'phone' => $from, 'email' => '', 'service' => $req,
          'contact_pref' => 'Text', 'custom_message' => $text, 'source' => 'Text to business line'];
