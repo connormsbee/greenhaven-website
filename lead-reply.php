@@ -29,7 +29,7 @@ const GH_MAIL_FROM    = 'email@greenhavenoutdoor.com';
 const GH_TZ           = 'America/New_York';
 const GH_OPEN_HOUR    = 7;   // first hour customer messages may go out
 const GH_CLOSE_HOUR   = 20;  // messages stop at 8:00 PM
-const GH_SIGNOFF      = "\n\nThank you!\n- Connor\nGreen Haven Outdoor Care";
+const GH_SIGNOFF      = "\n\nThank you!\nConnor\nGreen Haven Outdoor Care";
 
 function gh_private_dir() {
     $root = $_SERVER['DOCUMENT_ROOT'] ?? '';
@@ -101,7 +101,7 @@ function gh_message($lead) {
     return 'Hi ' . gh_first_name($lead['name']) . ', this is Connor from Green Haven Outdoor Care. '
          . 'Thank you for reaching out! We would be happy to help with ' . gh_request_words($lead['service']) . '. '
          . 'Do you have any time to meet and discuss details? You can pick a time that works for you here: '
-         . GH_BOOKING_LINK . ' If none of those times work, just reply with a day and time that is better for you.'
+         . GH_BOOKING_LINK . "\n" . 'If none of those times work, just reply with a day and time that is better for you.'
          . GH_SIGNOFF;
 }
 
