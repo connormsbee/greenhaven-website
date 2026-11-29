@@ -190,7 +190,9 @@
     <div><span class="eyebrow">Recent work</span><h2>Projects That Speak for Themselves</h2></div>
     <a class="more" href="/projects/">See all projects →</a>
   </div>
-  <div class="proj">
+  <div class="pcar" aria-roledescription="carousel" aria-label="Recent projects">
+    <button class="pcar-btn prev" type="button" aria-label="Previous projects">&#8249;</button>
+    <div class="pcar-track" tabindex="0">
     <figure><img src="/img/fire-pit-flagstone-path-slab-steps-lighting.webp" alt="Stone fire pit, slab steps and a flagstone path lined with landscape lights" loading="lazy"><figcaption>Fire pit &amp; flagstone path</figcaption></figure>
     <figure><img src="/img/stone-colonial-bluestone-walkway-beds.webp" alt="Stone colonial with a bluestone walkway and new planting beds" loading="lazy"><figcaption>Front walkway &amp; beds</figcaption></figure>
     <figure><img src="/img/rebuilt-block-retaining-wall-curve.webp" alt="Curved block retaining wall with new cap" loading="lazy"><figcaption>Retaining wall rebuild</figcaption></figure>
@@ -198,7 +200,10 @@
     <figure><img src="/img/stone-step-stepping-stones.webp" alt="Stone step and stepping stones at a side door" loading="lazy"><figcaption>Stone step &amp; stepping stones</figcaption></figure>
     <figure><img src="/img/paver-patio-sliding-door.webp" alt="Paver patio off a sliding door" loading="lazy"><figcaption>Paver patio</figcaption></figure>
     <figure><img src="/img/retaining-wall-steps-planting-bed.webp" alt="Block wall planting bed with hostas and black mulch beside front steps" loading="lazy"><figcaption>Raised planting bed</figcaption></figure>
+    </div>
+    <button class="pcar-btn next" type="button" aria-label="More projects">&#8250;</button>
   </div>
+<script>(function(){var c=document.querySelector(".pcar");if(!c)return;var t=c.querySelector(".pcar-track"),p=c.querySelector(".prev"),n=c.querySelector(".next");function step(){var f=t.querySelector("figure");return f?f.getBoundingClientRect().width+16:300}function upd(){p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-5}p.addEventListener("click",function(){t.scrollBy({left:-step(),behavior:"smooth"})});n.addEventListener("click",function(){t.scrollBy({left:step(),behavior:"smooth"})});t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();})();</script>
 </div></section>
 
 <section class="band sand"><div class="wrap">
