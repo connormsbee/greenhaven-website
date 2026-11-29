@@ -14,7 +14,11 @@
   <form id="quoteForm" action="/quote.php" method="post" novalidate>
     <label>First &amp; last name<input name="name" autocomplete="name" required></label>
     <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-    <label class="full"><span>Email <span class="opt">(optional)</span></span><input name="email" type="email" autocomplete="email"></label>
+    <label class="full"><span>Email <span class="opt" id="emailOpt">(optional)</span></span><input name="email" type="email" autocomplete="email"></label>
+    <fieldset class="full checks contact-pref" data-required-group>
+      <legend>How should we reach you?</legend>
+      <label class="check"><input type="radio" name="contact_pref" value="Text">Text</label><label class="check"><input type="radio" name="contact_pref" value="Call">Call</label><label class="check"><input type="radio" name="contact_pref" value="Email">Email</label>
+    </fieldset>
     <label class="full">Property address<input name="address" autocomplete="street-address" placeholder="Street, town" required></label>
     <fieldset class="full checks" data-required-group>
       <legend>What can we help with? <span class="opt">(check all that apply)</span></legend>

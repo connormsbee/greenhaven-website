@@ -3,6 +3,7 @@
 // Emails each lead to Connor and keeps a backup copy outside public_html so no lead is ever lost.
 
 header('X-Robots-Tag: noindex');
+require __DIR__ . '/lead-reply.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: /#quote', true, 303);
@@ -56,12 +57,14 @@ $lead = [
     'message'  => field('message', 3000),
     'page'     => oneline(field('page', 200)),
     'timeline' => oneline(field('timeline', 80)),
+    'contact_pref' => in_array(field('contact_pref', 10), ['Text', 'Call', 'Email'], true) ? field('contact_pref', 10) : '',
 ];
 
 if ($lead['name'] === '' || $lead['phone'] === '' || $lead['address'] === '' || $lead['service'] === ''
     || $lead['source'] === ''
+    || ($lead['contact_pref'] === 'Email' && $lead['email'] === '')
     || ($lead['email'] !== '' && !filter_var($lead['email'], FILTER_VALIDATE_EMAIL))) {
-    finish(false, $wantsJson, 'Please fill in your name, phone, address, service and how you heard about us.');
+    finish(false, $wantsJson, 'Please fill in your name, phone, address, service, how you heard about us, and an email if you prefer email.');
 }
 
 // Backup copy first, so the lead is saved even if email fails.
@@ -76,11 +79,16 @@ if ($fh = @fopen($BACKUP, 'a')) {
     fclose($fh);
 }
 
-$subject = 'New quote request: ' . mb_substr($lead['service'], 0, 90) . ' - ' . $lead['name'];
+// Automatic first reply (text or email, by their preference). Never blocks the lead from saving.
+try { $autoReply = gh_auto_reply($lead); } catch (Throwable $e) { $autoReply = 'FAILED (error) - reply to this lead yourself.'; error_log('Green Haven auto-reply: ' . $e->getMessage()); }
+
+$subject = ($lead['contact_pref'] === 'Call' ? 'CALL BACK - ' : '') . 'New quote request: ' . mb_substr($lead['service'], 0, 90) . ' - ' . $lead['name'];
 $body  = "New quote request from greenhavenoutdoor.com\n\n";
 $body .= "Name:     {$lead['name']}\n";
 $body .= "Phone:    {$lead['phone']}\n";
 $body .= "Email:    " . ($lead['email'] !== '' ? $lead['email'] : '(not given)') . "\n";
+$body .= "Preferred contact: " . ($lead['contact_pref'] !== '' ? $lead['contact_pref'] : '(not given)') . "\n";
+$body .= "Auto-reply: {$autoReply}\n";
 $body .= "Address:  {$lead['address']}\n";
 $body .= "Service:  {$lead['service']}\n";
 $body .= "Start:    " . ($lead['timeline'] !== '' ? $lead['timeline'] : '(not given)') . "\n";

@@ -18,6 +18,8 @@
   b.addEventListener('click',()=>{const o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o)});
   nav.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
   const f=document.getElementById('quoteForm');
+  const emIn=f.querySelector('[name=email]'),emOpt=document.getElementById('emailOpt');
+  f.querySelectorAll('[name=contact_pref]').forEach(r=>r.addEventListener('change',()=>{const need=f.querySelector('[name=contact_pref]:checked').value==='Email';emIn.required=need;emOpt.textContent=need?'(required for email replies)':'(optional)'}));
   f.addEventListener('submit',async e=>{
     e.preventDefault();
     const bad=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim());
