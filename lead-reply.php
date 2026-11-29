@@ -86,7 +86,7 @@ function gh_request_words($services) {
         if (isset($map[$s])) $parts[] = $map[$s];
     }
     $parts = array_values(array_unique($parts));
-    if (!$parts) return 'your project';
+    if (!$parts) return 'your landscaping';
     if (count($parts) === 1) return $parts[0];
     $last = array_pop($parts);
     return implode(', ', $parts) . ' and ' . $last;
