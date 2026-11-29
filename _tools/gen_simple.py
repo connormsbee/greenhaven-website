@@ -170,11 +170,11 @@ def service_page(s):
     <span class="eyebrow">What we do</span>
     <h2>{s['list_title']}</h2>
     <ul>{items}</ul>
-    <p>Green Haven Outdoor Care is a family-owned company based in Trappe, PA, serving homes and businesses in {TOWN_LINKS} and nearby Montgomery County towns.</p>
+    <p>Green Haven Outdoor Care is a family-owned company based in Collegeville, PA, serving homes and businesses in {TOWN_LINKS} and nearby Montgomery County towns.</p>
   </div>
   <aside class="aside">
     <h3>Get Your Free Quote</h3>
-    <ul><li>Free on-site estimate</li><li>Written, detailed pricing</li>{'<li>2-year warranty on hardscapes</li>' if s['rtag'] == 'hardscape' else ''}<li>Fully insured</li><li>Family-owned in Trappe, PA</li></ul>
+    <ul><li>Free on-site estimate</li><li>Written, detailed pricing</li>{'<li>2-year warranty on hardscapes</li>' if s['rtag'] == 'hardscape' else ''}<li>Fully insured</li><li>Family-owned in Collegeville, PA</li></ul>
     <a class="btn btn-quote" href="#quote">Get a Free Quote</a>
     <small>or call / text <a href="tel:+14845881664">(484) 588-1664</a></small>
   </aside>
@@ -203,7 +203,7 @@ def town_page(slug, name):
         "breadcrumbs": [["Home", "/"], ["Service Areas", "/#areas"], [f"{name}, PA", f"/landscaping-{slug}-pa/"]],
         "faq_title": f"Landscaping in {name}: FAQs",
         "faqs": [
-            [f"Does Green Haven Outdoor Care work in {name}, PA?", f"Yes. We are based in Trappe, PA and serve homes and businesses in {name} and throughout Montgomery County."],
+            [f"Does Green Haven Outdoor Care work in {name}, PA?", f"Yes. We are based in Collegeville, PA and serve homes and businesses in {name} and throughout Montgomery County."],
             [f"What services do you offer in {name}?", "Paver patios, retaining walls, walkways and steps, landscape design and installation, drainage solutions, fire pits and lighting, lawn and landscape maintenance, mulch and stone, and snow removal."],
             ["How do I get a free quote?", "Fill out the quote form on this page or call or text (484) 588-1664. We visit your property for free and send a written quote."],
         ] + TOWN_EXTRA.get(slug, {}).get("faqs", []),

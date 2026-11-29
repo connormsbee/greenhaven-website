@@ -4,12 +4,12 @@
 
 TOWN_COPY = {
 "collegeville": [
-"Collegeville is just down the road from our home base in Trappe, so it is one of the towns we work in most. We design and build paver patios, retaining walls, walkways and steps, and full landscape renovations for homeowners in Collegeville borough and the surrounding townships of Upper Providence, Lower Providence, Perkiomen and Skippack, all in the 19426 ZIP code and around it.",
+"Collegeville is our home base, so it is one of the towns we work in most. We design and build paver patios, retaining walls, walkways and steps, and full landscape renovations for homeowners in Collegeville borough and the surrounding townships of Upper Providence, Lower Providence, Perkiomen and Skippack, all in the 19426 ZIP code and around it.",
 "Many Collegeville properties sit on rolling ground near the Perkiomen Creek, Ursinus College and the Route 29 and Route 422 corridors, which means slopes, heavy clay soil and water that needs somewhere to go. That is why we build every patio on a minimum of 8 inches of compacted base, add drainage behind retaining walls, and install French drains, dry wells and catch basins where yards stay wet. Our hardscapes carry a 2-year workmanship warranty, and we often use Techo-Bloc and Unilock pavers and wall block.",
 "Beyond new projects, our crews handle weekly lawn mowing, spring and fall cleanups, mulch and stone, and leaf removal for homes, HOAs and businesses in Collegeville, plus residential and commercial snow plowing and salting all winter. Reach out for a free quote and we will get back to you the same day, often within hours."
 ],
 "trappe": [
-"Trappe is home for Green Haven Outdoor Care. Our business is based right here in the 19426 ZIP code, so Trappe homeowners get a local crew that is never far away. We design and build paver patios, retaining walls, walkways and steps, fire pits and landscape renovations along Main Street, in the neighborhoods around historic Augustus Lutheran Church, and throughout the borough.",
+"Trappe is right next door to our home base in Collegeville, and we share the same 19426 ZIP code, so Trappe homeowners get a local crew that is never far away. We design and build paver patios, retaining walls, walkways and steps, fire pits and landscape renovations along Main Street, in the neighborhoods around historic Augustus Lutheran Church, and throughout the borough.",
 "Trappe yards range from older homes on established lots to newer developments with fresh grading. We build patios on a minimum of 8 inches of compacted base, more than the commonly recommended 6, so they stay flat through Pennsylvania freeze-thaw winters. We also install new planting beds, privacy screens of Green Giant arborvitae, Skip laurel and other evergreens, and drainage fixes such as French drains, dry wells and channel drains for soggy lawns and wet basements.",
 "Because we are local, Trappe is also on our routes for weekly lawn maintenance, cleanups, mulch, leaf removal and winter snow plowing and salting for driveways and commercial lots. A 2 to 4 person crew with a trusted foreman handles every job, and the owner is often on site. Call or text (484) 588-1664 or use the form below for a free quote."
 ],
@@ -111,7 +111,7 @@ TOWN_COPY = {
 # Keep permit wording general ("check with...") because rules and fees change.
 TOWN_EXTRA = {
 "collegeville": {
-"description": "Patios, retaining walls, landscaping and drainage in Collegeville, PA, from a crew based next door in Trappe. Local permit tips and free estimates.",
+"description": "Patios, retaining walls, landscaping and drainage in Collegeville, PA, from a landscape company based right here in Collegeville. Local permit tips and free estimates.",
 "guide": [
 ["Which office handles permits for my Collegeville project?",
  "A Collegeville mailing address does not always mean Collegeville Borough. Many 19426 homes are actually in Upper Providence, Lower Providence, Perkiomen or Skippack townships, and each has its own permit office and rules. Collegeville Borough lists patios among the projects that need a permit through Borough Hall at 491 E. Main Street, and Perkiomen Township uses a zoning permit with a plot plan for patios and walkways. We help you figure out which municipality you are in before your project is scheduled."],
@@ -124,7 +124,7 @@ TOWN_EXTRA = {
 ["Do I need a permit for a paver patio in Collegeville, PA?",
  "Usually, yes. Collegeville Borough lists patios among the projects that need a permit, and the surrounding townships with Collegeville mailing addresses have their own rules. Check with your borough or township first; we can give you the patio size and plan details the application asks for."],
 ["Is Green Haven close to Collegeville?",
- "Yes. We are based in Trappe, right next to Collegeville, so our crews are in the area regularly."]
+ "Yes. Collegeville is our home base, so our crews are in town regularly."]
 ]
 },
 "harleysville": {
@@ -165,20 +165,18 @@ TOWN_EXTRA = {
 
 TOWN_EXTRA.update({
 "trappe": {
-"description": "Patios, retaining walls, landscaping and lawn care in Trappe, PA, from a landscape company based right here in town. Local permit tips. Free estimates.",
+"description": "Patios, retaining walls, landscaping and lawn care in Trappe, PA, from a landscape company based right next door in Collegeville. Local permit tips. Free estimates.",
 "guide": [
 ["What does Trappe Borough need for a new patio?",
  "Trappe Borough handles patios through a zoning review application at Borough Hall, 525 W. Main Street. The form asks for the size of the patio and how far it sits from the front, side and rear property lines, along with a site plan drawn to scale. Projects that disturb 2,000 square feet or more of ground also need a grading permit. We measure and draw your layout so the setbacks are clear before you apply."],
 ["What is the ground like in Trappe?",
  "Trappe sits in the red shale country of the Triassic Lowlands that runs through central Montgomery County. Soils here are often silty and clay-rich over shale, so water can sit on flat lawns and run off slopes instead of soaking in. That is why we build on a minimum 8-inch compacted base, pitch every patio away from the house and add French drains or dry wells where a yard stays wet."],
 ["Where in Trappe do we work?",
- "Trappe is home. Our office is in town, so we serve the whole borough, from the older homes along Main Street near Augustus Lutheran Church to newer developments, and the neighborhoods by Waterworks Park on the Collegeville line."]
+ "Trappe is right next door to our home base in Collegeville, so we serve the whole borough, from the older homes along Main Street near Augustus Lutheran Church to newer developments, and the neighborhoods by Waterworks Park on the Collegeville line."]
 ],
 "faqs": [
 ["Do I need a permit for a patio in Trappe?",
- "Yes, Trappe Borough reviews patios through a zoning review application that includes the patio size, setbacks and a scaled site plan. Check with Borough Hall for current requirements; we provide the layout details."],
-["Is Green Haven really based in Trappe?",
- "Yes. Our office is in Trappe, so Trappe customers get a crew that is never far away."]
+ "Yes, Trappe Borough reviews patios through a zoning review application that includes the patio size, setbacks and a scaled site plan. Check with Borough Hall for current requirements; we provide the layout details."]
 ]
 },
 "schwenksville": {
