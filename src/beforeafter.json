@@ -1,4 +1,16 @@
 {
+ "removal-bed": {
+  "title": "Landscape Removal",
+  "note": "An overgrown bed of trees and shrubs along the house cleared down to clean soil, ready for a fresh start.",
+  "before": [
+   "landscape-removal-before-overgrown-bed",
+   "Overgrown trees and shrubs crowding the side of a home before landscape removal"
+  ],
+  "after": [
+   "landscape-removal-after-cleared-soil",
+   "The same side of the home after Green Haven removed the overgrown plantings down to clean soil"
+  ]
+ },
  "cleanup-garage": {
   "title": "Overgrown Property Cleanup",
   "note": "Brush, vines and overgrowth cleared back to the house and garage.",
