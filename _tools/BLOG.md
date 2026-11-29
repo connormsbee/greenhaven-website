@@ -33,3 +33,26 @@ Markdown body. Use ## for sections, lists, tables, > for tip boxes.
 - Link to 1–2 relevant service pages (e.g. /paver-patios/, /drainage-solutions/, /lawn-care/).
 - No competitor bashing, no fake urgency, no emojis.
 - Use a real Green Haven photo from `/img/`. Don't use stock or AI images.
+
+## SEO checklist (every post)
+
+1. **One target search phrase** a homeowner would actually type (e.g. "how to protect pavers in winter", "when to aerate lawn in PA"). Put it in the slug, the title, the first paragraph, one `##` heading and the image alt text, naturally, not stuffed.
+2. **`seo_title` ≤ 60 characters**, target phrase first, ending in `| Green Haven` (brand on every page helps people searching "Green Haven" find it).
+3. **`description` 140–160 characters**, includes the target phrase and a reason to click.
+4. **`keywords`**: 3–5 phrases, including one local one (e.g. "paver patio Collegeville PA", "lawn care Montgomery County PA").
+5. **Local signal**: mention southeastern PA / Montgomery County once where it fits, and link 1 town page (e.g. /landscaping-collegeville-pa/, /landscaping-trappe-pa/).
+6. **Internal links**: 1–2 service pages + 1 older blog post. Also add a link from one older related post to the new one (edit that older post's .md; this is the only allowed edit to an older post).
+7. **FAQs**: 2–3 real questions people search; answers 1–3 sentences (these become Google FAQ data).
+8. **Headings that answer questions** (`## When Should You…`, `## How to…`) and short paragraphs so Google can pull snippets.
+9. **Real photo + honest alt text.** New photos from the "Green Haven Website Media" Drive folder (ID 10hoD2RzbD-kGyu7l8-8w_1Sx7bexrsBQ): convert to .webp, max 1600 px wide, ~75 quality, descriptive file name (e.g. `fall-leaf-cleanup-trappe-pa.webp`), saved in /img/.
+10. The build handles the rest automatically: Article schema, FAQ schema, breadcrumbs, canonical, sitemap with lastmod, RSS feed (/blog/feed.xml), homepage "latest posts" and llms.txt.
+
+## Seasonal calendar (southeastern PA) — what to write about
+
+- **Dec–Feb:** snow and ice care for hardscapes, winter tree/shrub care, planning spring projects (patios, walls, renovations), design ideas, choosing pavers.
+- **Mar–Apr:** spring cleanups, edging and mulch, pruning, first mowing tips, drainage after spring rain, planting.
+- **May–Jun:** mowing height and watering, landscape lighting, outdoor living, plantings that handle summer heat, patio care.
+- **Jul–Aug:** drought and heat stress, aeration and overseeding timing (early fall), planning fall projects.
+- **Sep–Oct:** fall planting, aeration/overseeding, leaf cleanup, preparing beds for winter.
+- **Nov:** final leaf cleanups, winterizing, snow-service prep, end-of-year project planning.
+Write for what homeowners will face in the next 2–4 weeks.

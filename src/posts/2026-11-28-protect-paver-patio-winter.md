@@ -1,7 +1,8 @@
 <!--{
  "slug": "protect-paver-patio-winter",
  "title": "How to Protect Your Paver Patio This Winter",
- "seo_title": "How to Protect Your Paver Patio in Winter | Green Haven Outdoor Care",
+ "seo_title": "Protect Your Paver Patio in Winter | Green Haven",
+ "keywords": ["paver patio winter care", "ice melt on pavers", "shoveling pavers", "paver patio Montgomery County PA"],
  "description": "Shoveling, ice melt and snow piles can damage a paver patio over a Pennsylvania winter. Here is how to keep yours looking new until spring.",
  "date": "2026-11-28",
  "category": "Hardscape Care",
@@ -60,7 +61,7 @@ Small fixes in spring keep a small problem from turning into a big repair.
 
 Almost every winter problem we see, from sinking corners to heaved edges, starts below the pavers. Water that can't drain out of the base freezes, expands and pushes the pavers out of place.
 
-That is why every patio Green Haven builds starts with proper excavation, at least 8 inches of compacted stone base and a plan for where the water goes. If your patio is already shifting, [a rebuild of the base](/paver-patios/) is usually the real fix.
+That is why every patio Green Haven builds starts with proper excavation, at least 8 inches of compacted stone base and a plan for where the water goes. If your patio is already shifting, [a rebuild of the base](/paver-patios/) is usually the real fix. Thinking about a new patio instead? Our [patio planning guide](/blog/plan-spring-paver-patio/) walks through size, pavers and what a good quote should include. We build and repair patios across [Collegeville](/landscaping-collegeville-pa/), [Trappe](/landscaping-trappe-pa/) and the rest of Montgomery County.
 
 ---
 

@@ -132,6 +132,12 @@ def build_raw(raw):
             "publisher": {"@id": SITE + "/#business"},
             "mainEntityOfPage": url,
             "articleSection": a["category"],
+            "keywords": a.get("keywords", []),
+            "wordCount": a.get("words"),
+            "inLanguage": "en-US",
+            "isPartOf": {"@type": "Blog", "name": "Green Haven Outdoor Care Blog", "url": SITE + "/blog/"},
+            "about": {"@id": SITE + "/#business"},
+            "spatialCoverage": {"@type": "Place", "name": "Montgomery County, Pennsylvania"},
         })
     faqs = fm.get("faqs") or []
     if faqs:
@@ -168,6 +174,15 @@ def build_raw(raw):
         parts.append(f'<span aria-current="page">{fm["breadcrumbs"][-1][0]}</span>')
         crumbs = '<nav class="crumbs wrap" aria-label="Breadcrumb">' + " / ".join(parts) + "</nav>\n"
 
+    article_meta = ""
+    if fm.get("article"):
+        a = fm["article"]
+        article_meta = (f'<meta property="article:published_time" content="{a["date"]}">\n'
+                        f'<meta property="article:modified_time" content="{a.get("updated", a["date"])}">\n'
+                        f'<meta property="article:section" content="{html.escape(a["category"], quote=True)}">\n'
+                        '<link rel="alternate" type="application/rss+xml" title="Green Haven Outdoor Care Blog" href="/blog/feed.xml">\n')
+    elif fm["path"] == "/blog/":
+        article_meta = '<link rel="alternate" type="application/rss+xml" title="Green Haven Outdoor Care Blog" href="/blog/feed.xml">\n'
     preload = f'<link rel="preload" as="image" href="{fm["hero_preload"]}">\n' if fm.get("hero_preload") else ""
     t = html.escape(fm["title"], quote=True)
     d = html.escape(fm["description"], quote=True)
@@ -186,6 +201,8 @@ def build_raw(raw):
 <meta property="og:image" content="{image}">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow, max-image-preview:large">
+{article_meta}
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="preload" href="/fonts/montserrat.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,6 +246,7 @@ def load_posts():
         fm["html"] = _md.markdown(body_md, extensions=["extra", "sane_lists"])
         words = len(re.findall(r"\w+", body_md))
         fm["minutes"] = max(2, round(words / 220))
+        fm["words"] = words
         fm["path"] = f"/blog/{fm['slug']}/"
         if fm.get("draft"):
             continue
@@ -266,7 +284,7 @@ def build_post(p, others):
         "hero_preload": p["image"],
         "og_type": "article",
         "breadcrumbs": [["Home", "/"], ["Blog", "/blog/"], [p["title"], p["path"]]],
-        "article": {"date": p["date"], "updated": p.get("updated", p["date"]), "category": p["category"]},
+        "article": {"date": p["date"], "updated": p.get("updated", p["date"]), "category": p["category"], "keywords": p.get("keywords", []), "words": p["words"]},
         "faqs": p.get("faqs", []),
         "faq_title": p.get("faq_title", "Common Questions"),
     }
@@ -342,7 +360,32 @@ def build_blog():
 if __name__ == "__main__":
     built = [build(p) for p in sorted((SRC / "pages").glob("*.html"))] + build_blog()
     paths = sorted(built)
-    sitemap = "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in paths)
+    lastmod = {p["path"]: p.get("updated", p["date"]) for p in POSTS}
+    if POSTS:
+        lastmod["/blog/"] = max(lastmod.values())
+    sitemap = "".join(
+        f"  <url><loc>{SITE}{p}</loc>" + (f"<lastmod>{lastmod[p]}</lastmod>" if p in lastmod else "") + "</url>\n"
+        for p in paths)
+    rss_items = "".join(
+        f"<item><title>{html.escape(p['title'])}</title><link>{SITE}{p['path']}</link><guid>{SITE}{p['path']}</guid>"
+        f"<pubDate>{datetime.date.fromisoformat(p['date']).strftime('%a, %d %b %Y')} 12:00:00 -0500</pubDate>"
+        f"<category>{html.escape(p['category'])}</category><description>{html.escape(p['description'])}</description></item>\n"
+        for p in POSTS)
+    (ROOT / "blog").mkdir(exist_ok=True)
+    (ROOT / "blog" / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+        f"<title>Green Haven Outdoor Care Blog</title><link>{SITE}/blog/</link>"
+        "<description>Landscaping tips, how-to guides and seasonal advice for Montgomery County, PA homeowners.</description>"
+        "<language>en-us</language>\n" + rss_items + "</channel></rss>\n")
+    llms = (ROOT / "llms.txt").read_text()
+    block = "<!-- blog:start -->\n" + "".join(
+        f"- [{p['title']}]({SITE}{p['path']}): {p['description']}\n" for p in POSTS) + "<!-- blog:end -->"
+    if "<!-- blog:start -->" in llms:
+        llms = re.sub(r"<!-- blog:start -->.*?<!-- blog:end -->", lambda m: block, llms, flags=re.S)
+    else:
+        llms = llms.replace("- [Landscaping tips, how-to guides and seasonal advice](https://greenhavenoutdoor.com/blog/)\n",
+                            "- [Landscaping tips, how-to guides and seasonal advice](https://greenhavenoutdoor.com/blog/)\n" + block + "\n", 1)
+    (ROOT / "llms.txt").write_text(llms)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + sitemap + "</urlset>\n")

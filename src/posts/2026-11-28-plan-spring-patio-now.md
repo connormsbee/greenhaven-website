@@ -1,7 +1,8 @@
 <!--{
  "slug": "plan-spring-paver-patio",
  "title": "Want a New Patio by Summer? Start Planning This Winter",
- "seo_title": "How to Plan a Paver Patio: Size, Pavers & Budget | Green Haven",
+ "seo_title": "Plan a Paver Patio: Size, Pavers & Quotes | Green Haven",
+ "keywords": ["paver patio planning", "patio size guide", "paver patio installation Collegeville PA", "patio contractor Montgomery County PA"],
  "description": "How big should your patio be, which pavers should you pick, and what should a good quote include? A simple winter planning guide for a new paver patio.",
  "date": "2026-11-28",
  "category": "Planning & Design",
@@ -56,7 +57,7 @@ The best-looking patio in the world will sink and shift if water has nowhere to 
 - Does that part of the yard **hold water** after a heavy rain?
 - Will the patio **slope away from the house**? It should.
 
-If there is a wet spot, fixing it with a French drain or dry well at the same time as the patio is far cheaper than coming back later. Learn more about [drainage solutions](/drainage-solutions/).
+If there is a wet spot, fixing it with a French drain or dry well at the same time as the patio is far cheaper than coming back later. Learn more about [drainage solutions](/drainage-solutions/), and see [how to protect a paver patio in winter](/blog/protect-paver-patio-winter/) once yours is built.
 
 ## Step 4: Know What a Good Quote Includes
 
@@ -76,7 +77,7 @@ If two quotes are far apart in price, line them up against this list. The differ
 
 Once you have picked a design, a contractor and a material, get on the calendar. Starting the conversation in the winter means your project can be one of the first built when the weather turns, so you get the whole summer to enjoy it.
 
-Ready to start? Green Haven builds [custom paver patios](/paver-patios/) across Collegeville, Trappe and Montgomery County, every one on a minimum 8-inch compacted base with a 2-year warranty on the work.
+Ready to start? Green Haven builds [custom paver patios](/paver-patios/) across [Collegeville](/landscaping-collegeville-pa/), [Trappe](/landscaping-trappe-pa/) and Montgomery County, every one on a minimum 8-inch compacted base with a 2-year warranty on the work.
 
 ---
 
