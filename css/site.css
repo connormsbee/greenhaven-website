@@ -417,6 +417,9 @@ main section.band.sand + section.band.sand::before{content:"";position:absolute;
 @media(prefers-reduced-motion:reduce){.pcar-track{scroll-behavior:auto}.pcar-track figure,.pcar-track img{transition:none}.pcar-track figure:hover{transform:none}}
 /* Google "G" logo on review badge and cards */
 .rv-score .g img{width:20px;height:20px;display:block}
+.rv-score .g,.rv-score .stars{flex-shrink:0;white-space:nowrap}
+.rv-score .rv-txt{line-height:1.25;min-width:0}
+@media(max-width:600px){.rv-score{gap:10px;padding:10px 18px 10px 10px;border-radius:22px}.rv-score .stars{font-size:15px;letter-spacing:1px}.rv-score .rv-txt{font-size:15px}}
 .rv-g{margin-left:auto;width:22px;height:22px;flex:none;align-self:flex-end}
 /* about page: tighter spacing, photos fill their column */
 .ab-top{padding-top:clamp(20px,3vw,36px);padding-bottom:clamp(36px,5vw,60px)}
