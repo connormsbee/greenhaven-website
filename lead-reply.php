@@ -166,14 +166,14 @@ function gh_recently_replied($e164, $mark = false) {
 function gh_deliver($lead) {
     $key  = gh_quo_key();
     $e164 = gh_e164($lead['phone']);
-    $msg  = gh_message($lead);
+    $msg  = $lead['custom_message'] ?? gh_message($lead);   // text leads carry their own wording
     $pref = $lead['contact_pref'];
 
     if ($pref === 'Text') {
         if (gh_send_text($e164, $msg, $key)) { gh_recently_replied($e164, true); return 'Text sent automatically.'; }
         $why = $key === '' ? 'Quo API key not set up' : ($e164 === '' ? 'phone number not valid' : 'Quo did not accept it');
-        if (gh_send_email($lead['email'], $msg)) { gh_recently_replied($e164, true); return "Text FAILED ($why), so it was emailed instead."; }
-        return "Text FAILED ($why) and " . ($lead['email'] === '' ? 'no email was given' : 'the email also failed') . ' - reply to this lead yourself.';
+        if (($lead['email'] ?? '') !== '' && gh_send_email($lead['email'], $msg)) { gh_recently_replied($e164, true); return "Text FAILED ($why), so it was emailed instead."; }
+        return "Text FAILED ($why) and " . (($lead['email'] ?? '') === '' ? 'no email was given' : 'the email also failed') . ' - reply to this lead yourself.';
     }
     if ($pref === 'Email') {
         if (gh_send_email($lead['email'], $msg)) { gh_recently_replied($e164, true); return 'Email sent automatically.'; }
