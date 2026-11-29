@@ -28,26 +28,35 @@ business["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": str(RE
 business["sameAs"] = ["https://www.facebook.com/greenhavenoc", "https://www.instagram.com/greenhavenoutdoor/", REV["google_url"], "https://perkiomenvalleychamber.org/member-directory/green-haven-outdoor-care-llc/"]
 
 
-def review_cards(n, tag=None):
+def review_cards(n, tag=None, maxlen=420):
     rows = [r for r in REV["reviews"] if not tag or tag in r["tags"]]
     if len(rows) < 2:
         rows = REV["reviews"]
     cards = []
     for r in rows[:n]:
         t = html.escape(r["text"])
-        if len(t) > 420:
-            t = t[:400].rsplit(" ", 1)[0] + "…"
+        if len(t) > maxlen:
+            t = t[:maxlen - 20].rsplit(" ", 1)[0] + "…"
         cards.append(f'<article class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>{t}</p>'
                      f'<div class="rv-by"><span class="av" aria-hidden="true">{html.escape(r["name"][0])}</span><span>{html.escape(r["name"])}<small>Google review</small></span><img class="rv-g" src="/img/google-g.png" alt="Google" width="22" height="22" loading="lazy"></div></article>')
     return "\n".join(cards)
 
 
-def reviews_block(n, tag=None, title="What Our Customers Say"):
+def reviews_block(n, tag=None, title="What Our Customers Say", mode=""):
+    if mode == "scroll":
+        grid = f"""<div class="rcar" aria-roledescription="carousel" aria-label="Google reviews">
+    <button class="rcar-btn prev" type="button" aria-label="Previous reviews">&#8249;</button>
+    <div class="rcar-track" tabindex="0">{review_cards(n, tag, 260)}</div>
+    <button class="rcar-btn next" type="button" aria-label="More reviews">&#8250;</button>
+  </div>
+<script>(function(){{var c=document.querySelector(".rcar");if(!c)return;var t=c.querySelector(".rcar-track"),p=c.querySelector(".prev"),n=c.querySelector(".next");function step(){{var f=t.querySelector(".rv");return f?f.getBoundingClientRect().width+16:300}}function upd(){{p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-5}}p.addEventListener("click",function(){{t.scrollBy({{left:-step(),behavior:"smooth"}})}});n.addEventListener("click",function(){{t.scrollBy({{left:step(),behavior:"smooth"}})}});t.addEventListener("scroll",upd,{{passive:true}});window.addEventListener("resize",upd);upd();}})();</script>"""
+    else:
+        grid = f'<div class="rv-grid">{review_cards(n, tag)}</div>'
     return f"""<section class="band sand" id="reviews"><div class="wrap">
   <span class="eyebrow">Reviews</span>
   <h2>{title}</h2>
   <div class="rv-top"><span class="rv-score"><span class="g" aria-hidden="true"><img src="/img/google-g.png" alt="" width="20" height="20"></span><span class="stars">★★★★★</span> {REV["rating"]:.1f} from {REV["total"]} Google reviews</span></div>
-  <div class="rv-grid">{review_cards(n, tag)}</div>
+  {grid}
   <div class="rv-more"><a class="btn btn-quote" href="#quote">Get a Free Quote</a><a class="more" href="/reviews/">Read more reviews →</a></div>
 </div></section>
 """
@@ -157,7 +166,8 @@ def build_raw(raw):
         parts = m.group(1).split(":")
         n = int(parts[0]); tag = parts[1] if len(parts) > 1 and parts[1] else None
         title = parts[2] if len(parts) > 2 else "What Our Customers Say"
-        return reviews_block(n, tag, title)
+        mode = parts[3] if len(parts) > 3 else ""
+        return reviews_block(n, tag, title, mode)
     body = re.sub(r"\{\{REVIEWS:([^}]*)\}\}", _rv, body)
     body = re.sub(r"\{\{BA:([^}]*)\}\}", lambda m: ba_block(m.group(1).split(",")), body)
     body = re.sub(r"\{\{LATEST_POSTS:(\d+)\}\}", lambda m: post_cards(POSTS[:int(m.group(1))]), body)

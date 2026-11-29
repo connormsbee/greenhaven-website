@@ -423,3 +423,19 @@ main section.band.sand + section.band.sand::before{content:"";position:absolute;
 .ab-crew .twocol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 @media(max-width:560px){.ab-top .facts{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.ab-top .about .ph{min-height:0;aspect-ratio:4/4.4}.ab-crew .twocol{grid-template-columns:1fr}}
+
+/* Homepage review carousel: 3 at a time, scrollable, cards lift on hover */
+.rcar{position:relative}
+.rcar-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 46px;margin:0 -4px -26px;scrollbar-width:none;outline:none}
+.rcar-track::-webkit-scrollbar{display:none}
+.rcar-track .rv{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;border:2px solid transparent;box-shadow:0 8px 22px rgba(14,35,17,.08);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.rcar-track .rv:hover{transform:translateY(-5px);border-color:#4fc22a;box-shadow:0 18px 36px rgba(14,35,17,.18)}
+.rcar-track .rv .av{transition:transform .3s ease}
+.rcar-track .rv:hover .av{transform:scale(1.1) rotate(-6deg)}
+.rcar-btn{position:absolute;top:calc(50% - 30px);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;padding-bottom:4px;transition:background .15s,color .15s,opacity .2s}
+.rcar-btn:hover{background:var(--g);color:#fff}
+.rcar-btn:disabled{opacity:0;pointer-events:none}
+.rcar-btn.prev{left:-22px}.rcar-btn.next{right:-22px}
+@media(max-width:900px){.rcar-track .rv{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:600px){.rcar-track .rv{flex-basis:85%}.rcar-btn{display:none}}
+@media(prefers-reduced-motion:reduce){.rcar-track{scroll-behavior:auto}.rcar-track .rv,.rcar-track .rv .av{transition:none}.rcar-track .rv:hover,.rcar-track .rv:hover .av{transform:none}}
