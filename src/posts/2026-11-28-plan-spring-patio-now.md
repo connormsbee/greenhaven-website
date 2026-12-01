@@ -68,7 +68,7 @@ Patio quotes can look wildly different, and the cheapest one often leaves things
 3. **Paver brand, style and color**
 4. **Edge restraint** to keep the pavers from spreading
 5. **Joint sand** between the pavers
-6. **Cleanup** and how the lawn around the patio will be left
+6. **Cleanup** and how the lawn around the patio will be left (bare spots can be reseeded; see how [dormant seeding](/blog/dormant-seeding-lawn-pa/) works over the winter)
 7. **Warranty** on the work
 
 If two quotes are far apart in price, line them up against this list. The difference is almost always in the base.
