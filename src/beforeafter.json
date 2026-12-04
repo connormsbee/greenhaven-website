@@ -10,7 +10,7 @@
    "landscape-removal-after-cleared-soil",
    "The same side of the home after Green Haven removed the overgrown plantings down to clean soil"
   ],
-  "place": ""
+  "place": "Harleysville, PA"
  },
  "cleanup-garage": {
   "title": "Overgrown Property Cleanup",
@@ -23,7 +23,7 @@
    "cleanup-after-cleared-garage",
    "Same driveway and garage after Green Haven cleared the overgrowth"
   ],
-  "place": ""
+  "place": "Trappe, PA"
  },
  "cleanup-house": {
   "title": "Overgrown Property Cleanup",
@@ -36,7 +36,7 @@
    "cleanup-after-cleared-house",
    "The same home after overgrowth was cleared and the yard opened up"
   ],
-  "place": ""
+  "place": "Trappe, PA"
  },
  "wall-1": {
   "title": "Retaining Wall Rebuild",
@@ -49,7 +49,7 @@
    "retaining-wall-after-rebuilt",
    "Rebuilt block retaining wall around the same planting bed"
   ],
-  "place": ""
+  "place": "Souderton, PA"
  },
  "wall-2": {
   "title": "Retaining Wall Rebuild",
@@ -62,7 +62,7 @@
    "retaining-wall-after-rebuilt-full",
    "Full length of the rebuilt retaining wall"
   ],
-  "place": ""
+  "place": "Souderton, PA"
  },
  "patio": {
   "title": "Paver Patio Build",
@@ -75,7 +75,7 @@
    "new-paver-patio-backyard",
    "Finished paver patio behind the same home"
   ],
-  "place": ""
+  "place": "Harleysville, PA"
  },
  "cleanup-end": {
   "title": "Overgrown Property Cleanup",
@@ -88,7 +88,7 @@
    "cleanup-after-cleared-end",
    "Same end of the home after the vines and brush were cleared"
   ],
-  "place": ""
+  "place": "Trappe, PA"
  },
  "cleanup-patio": {
   "title": "Overgrown Property Cleanup",
@@ -101,6 +101,6 @@
    "cleanup-after-patio-french-doors",
    "Back patio and French doors uncovered after cleanup"
   ],
-  "place": ""
+  "place": "Trappe, PA"
  }
 }
