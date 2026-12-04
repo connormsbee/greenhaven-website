@@ -55,7 +55,7 @@ def reviews_block(n, tag=None, title="What Our Customers Say", mode=""):
     return f"""<section class="band sand" id="reviews"><div class="wrap">
   <span class="eyebrow">Reviews</span>
   <h2>{title}</h2>
-  <div class="rv-top"><span class="rv-score"><span class="g" aria-hidden="true"><img src="/img/google-g.png" alt="" width="20" height="20"></span><span class="stars">★★★★★</span><span class="rv-txt">{REV["rating"]:.1f} from {REV["total"]} Google reviews</span></span></div>
+  <div class="rv-top"><span class="rv-score"><span class="g" aria-hidden="true"><img src="/img/google-g.png" alt="Google" width="20" height="20"></span><span class="stars">★★★★★</span><span class="rv-txt">{REV["rating"]:.1f} from {REV["total"]} Google reviews</span></span></div>
   {grid}
   <div class="rv-more"><a class="btn btn-quote" href="#quote">Get a Free Quote</a><a class="more" href="/reviews/">Read more reviews →</a></div>
 </div></section>
