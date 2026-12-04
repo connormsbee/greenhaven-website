@@ -98,7 +98,9 @@ $body .= "Project details:\n" . ($lead['message'] !== '' ? $lead['message'] : '(
 
 $subject  = preg_replace('/[^\x20-\x7E]/', '', $subject);
 $headers  = "From: Green Haven Website <{$FROM}>\r\n";
-if ($lead['email'] !== '') $headers .= "Reply-To: " . str_replace(["\n", "\r"], '', $lead['email']) . "\r\n";
+// No Reply-To with the customer's address: "from our own domain, replies go elsewhere"
+// makes Gmail flag the lead as phishing, which hides it from the New Lead Alert agent.
+// The customer's email is in the body instead.
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8";
 

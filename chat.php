@@ -156,7 +156,7 @@ if ($lead !== null) {
         $from = 'email@greenhavenoutdoor.com';
         $subject = preg_replace('/[^\x20-\x7E]/', '', 'New chatbot lead: ' . $row['service'] . ' - ' . $row['name']);
         $headers = "From: Green Haven Website <{$from}>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8";
-        if (filter_var($row['email'], FILTER_VALIDATE_EMAIL)) $headers = "Reply-To: {$row['email']}\r\n" . $headers;
+        // No Reply-To with the visitor's address: Gmail flags that as phishing and hides the lead from the New Lead Alert agent.
         @mail('connor@greenhavenoutdoor.com', $subject, $body, $headers, '-f' . $from);
     }
 }
