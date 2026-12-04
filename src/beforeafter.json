@@ -9,7 +9,8 @@
   "after": [
    "landscape-removal-after-cleared-soil",
    "The same side of the home after Green Haven removed the overgrown plantings down to clean soil"
-  ]
+  ],
+  "place": ""
  },
  "cleanup-garage": {
   "title": "Overgrown Property Cleanup",
@@ -21,7 +22,8 @@
   "after": [
    "cleanup-after-cleared-garage",
    "Same driveway and garage after Green Haven cleared the overgrowth"
-  ]
+  ],
+  "place": ""
  },
  "cleanup-house": {
   "title": "Overgrown Property Cleanup",
@@ -33,7 +35,8 @@
   "after": [
    "cleanup-after-cleared-house",
    "The same home after overgrowth was cleared and the yard opened up"
-  ]
+  ],
+  "place": ""
  },
  "wall-1": {
   "title": "Retaining Wall Rebuild",
@@ -45,7 +48,8 @@
   "after": [
    "retaining-wall-after-rebuilt",
    "Rebuilt block retaining wall around the same planting bed"
-  ]
+  ],
+  "place": ""
  },
  "wall-2": {
   "title": "Retaining Wall Rebuild",
@@ -57,7 +61,8 @@
   "after": [
    "retaining-wall-after-rebuilt-full",
    "Full length of the rebuilt retaining wall"
-  ]
+  ],
+  "place": ""
  },
  "patio": {
   "title": "Paver Patio Build",
@@ -69,7 +74,8 @@
   "after": [
    "new-paver-patio-backyard",
    "Finished paver patio behind the same home"
-  ]
+  ],
+  "place": ""
  },
  "cleanup-end": {
   "title": "Overgrown Property Cleanup",
@@ -81,7 +87,8 @@
   "after": [
    "cleanup-after-cleared-end",
    "Same end of the home after the vines and brush were cleared"
-  ]
+  ],
+  "place": ""
  },
  "cleanup-patio": {
   "title": "Overgrown Property Cleanup",
@@ -93,6 +100,7 @@
   "after": [
    "cleanup-after-patio-french-doors",
    "Back patio and French doors uncovered after cleanup"
-  ]
+  ],
+  "place": ""
  }
 }

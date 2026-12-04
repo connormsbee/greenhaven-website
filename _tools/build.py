@@ -69,8 +69,10 @@ def ba_block(keys):
     out = []
     for k in keys:
         b = BA[k.strip()]
-        fig = lambda side, lab: (f'<figure><img src="/img/{b[side][0]}.webp" alt="{b[side][1]}" loading="lazy">'
-                                 f'<span class="ba-tag ba-{side}">{lab}</span></figure>')
+        place = b.get("place", "").strip()
+        cap = html.escape(b["title"] + (f" · {place}" if place else ""))
+        fig = lambda side, lab: (f'<figure><img src="/img/{b[side][0]}.webp" alt="{b[side][1]}{(" in " + html.escape(place)) if place else ""}" loading="lazy">'
+                                 f'<span class="ba-tag ba-{side}">{lab}</span><span class="ba-cap">{cap}</span></figure>')
         out.append(f'<div class="ba"><div class="ba-pair">{fig("before", "Before")}{fig("after", "After")}</div>'
                    f'<p><b>{b["title"]}</b> {b["note"]}</p></div>')
     return '<div class="ba-list' + (' ba-2' if len(keys) > 1 else '') + '">' + "".join(out) + '</div>'
